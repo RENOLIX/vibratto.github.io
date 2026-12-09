@@ -1,0 +1,40 @@
+import { Link } from 'react-router-dom';
+import { formatDA } from '../lib/shop.js';
+import { useCart } from '../cart.jsx';
+import { Photo } from './ui.jsx';
+
+export default function ProductCard({ product: p, sizes = '(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw', eager = false }) {
+  const { add } = useCart();
+  const single = p.sizes.length === 1;
+  return (
+    <article className="pcard">
+      <div className="pcard__media">
+        <Link to={`/produit/${p.slug}`} className="pcard__link" aria-label={`${p.name}, ${formatDA(p.price)}`}>
+          <Photo id={p.images[0]} alt={p.name} sizes={sizes} eager={eager} className="pcard__img" />
+          {p.images[1] && <Photo id={p.images[1]} alt="" sizes={sizes} className="pcard__img pcard__img--alt" />}
+        </Link>
+        {p.isNew && <span className="tag">Nouveau</span>}
+        <div className="pcard__quick" aria-label={`Ajout rapide, ${p.name}`}>
+          <span className="pcard__quick-label">{single ? 'Ajout rapide' : 'Ajout rapide · taille'}</span>
+          <div className="pcard__sizes">
+            {p.sizes.map((s) => (
+              <button key={s} type="button" onClick={() => add(p.id, { size: s, color: p.colors[0].name })}
+                aria-label={`Ajouter ${p.name} taille ${s} au panier`}>
+                {single ? 'Ajouter' : s}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="pcard__info">
+        <h3 className="pcard__name"><Link to={`/produit/${p.slug}`}>{p.name}</Link></h3>
+        <span className="price">{formatDA(p.price)}</span>
+      </div>
+      {p.colors.length > 1 && (
+        <ul className="swatches swatches--sm" aria-label="Couleurs disponibles">
+          {p.colors.map((c) => <li key={c.name} style={{ '--sw': c.hex }} title={c.name}><span className="sr-only">{c.name}</span></li>)}
+        </ul>
+      )}
+    </article>
+  );
+}

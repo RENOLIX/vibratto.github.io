@@ -1,0 +1,23 @@
+{
+  "name": "vibratto",
+  "version": "1.0.0",
+  "description": "VIBRATTO Clothing — boutique en ligne homme (React + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "logo": "node scripts/cut-logo.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "private": true
+}
