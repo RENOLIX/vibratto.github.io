@@ -1,4 +1,5 @@
-// Catalogue VIBRATTO. Photos : Unsplash (provisoires, à remplacer par les photos maison).
+// Catalogue VIBRATTO : DONNÉES DE DÉMONSTRATION. Photos Unsplash provisoires (certaines montrent
+// des marques : à remplacer par les photos maison), compositions et descriptions indicatives.
 // Prix en dinars algériens (DA).
 
 export const photo = (id, w = 900, h) =>
@@ -68,7 +69,7 @@ export const products = [
   // ---------- Vestes ----------
   {
     id: 'v01', slug: 'blazer-croise-onyx', category: 'vestes', name: 'Blazer croisé Onyx', price: 32900,
-    images: ['1592878849122-facb97520f9e', '1507679799987-c73779587ccf'], colors: [C.noir, C.anthracite], sizes: TOPS, isNew: true,
+    images: ['1592878849122-facb97520f9e', '1617127365659-c47fa864d8bc'], colors: [C.noir, C.anthracite], sizes: TOPS, isNew: true,
     description: 'Six boutons, revers en pointe, épaules construites mais souples. Le blazer qui fait le costume, porté avec un pantalon tailleur ou un jean brut.',
     details: ['Laine mélangée 70 %, polyester 30 %', 'Doublure satinée noire', 'Coupe ajustée, longueur classique', 'Nettoyage à sec'],
   },
@@ -106,7 +107,7 @@ export const products = [
   // ---------- Pantalons ----------
   {
     id: 'p01', slug: 'pantalon-tailleur-ardoise', category: 'pantalons', name: 'Pantalon tailleur Ardoise', price: 9900,
-    images: ['1584865288642-42078afe6942', '1507679799987-c73779587ccf'], colors: [C.noir, C.anthracite], sizes: PANTS, isNew: true,
+    images: ['1584865288642-42078afe6942'], colors: [C.noir, C.anthracite], sizes: PANTS, isNew: true,
     description: 'Taille mi-haute, pli marqué, jambe fuselée. Avec un blazer ou une simple paire de baskets blanches.',
     details: ['Polyester / viscose, tombé fluide', 'Pli permanent', 'Ourlet 2 cm, retouche facile', 'Lavage à 30 °C'],
   },
@@ -226,7 +227,7 @@ export const categoryBySlug = (slug) => categories.find((c) => c.slug === slug);
 export const inCategory = (slug) => products.filter((p) => p.category === slug);
 
 export const EDITORIAL = {
-  hero: '1507679799987-c73779587ccf',
-  maison: '1602810318383-e386cc2a3ccf',
+  hero: '1515909750950-4725e9ca05f9',
+  maison: '1697923000243-a06ca122b73a',
   flatlay: '1593030761757-71fae45fa0e7',
 };

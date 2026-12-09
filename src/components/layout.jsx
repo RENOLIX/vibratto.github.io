@@ -30,6 +30,14 @@ export function Header() {
   const [mega, setMega] = useState(false);
   const location = useLocation();
   const closeTimer = useRef(0);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 8);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
 
   useEffect(() => { setMenu(false); setMega(false); }, [location.pathname, location.search]);
 
@@ -38,7 +46,7 @@ export function Header() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="site-header__inner">
           <Logo size="header" />
 
@@ -244,7 +252,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__sign">
-        <Logo size="footer" />
+        <Logo size="footer" light />
         <p className="site-footer__line">Prêt-à-porter homme. Noir, blanc, argent.</p>
       </div>
       <div className="site-footer__cols">

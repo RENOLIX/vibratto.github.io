@@ -88,9 +88,8 @@ export default function Product() {
         <Gallery p={p} />
 
         <section className="pdp__panel" aria-labelledby="pdp-title">
-          {p.isNew && <span className="tag tag--inline">Nouveau</span>}
           <h1 id="pdp-title" className="pdp__title">{p.name}</h1>
-          <p className="pdp__price price">{formatDA(p.price)}</p>
+          <p className="pdp__price"><span className="price">{formatDA(p.price)}</span>{p.isNew && <span className="pdp__new">Nouveauté</span>}</p>
           <p className="pdp__desc">{p.description}</p>
 
           <fieldset className="opt">
@@ -137,6 +136,7 @@ export default function Product() {
           <div className="accs">
             <Accordion title="Matière & entretien" open>
               <ul className="dash-list">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>
+              <p className="muted small acc__note">Composition indicative, confirmée à la mise en ligne.</p>
             </Accordion>
             <Accordion title="Livraison & paiement">
               <p>Vous choisissez la livraison à domicile ou au bureau du transporteur le plus proche. Le tarif dépend de votre wilaya et s’affiche avant de valider. Vous payez en espèces à la réception.</p>

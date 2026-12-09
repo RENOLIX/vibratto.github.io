@@ -70,12 +70,11 @@ export function GlassButton({ to, href, tone = 'smoke', size = 'md', block = fal
   return <button type="button" className={cls} {...rest}>{inner}</button>;
 }
 
-/* ---------- Logo rétroéclairé (halo LED chaud) ---------- */
+/* ---------- Logo (fond retiré) ; variante claire pour les fonds sombres ---------- */
 export function Logo({ size = 'md', to = '/', light = false }) {
-  const src = `${import.meta.env.BASE_URL}brand/${light ? 'vibratto-logo-light.png' : 'vibratto-logo-sign.png'}`;
+  const src = `${import.meta.env.BASE_URL}brand/${light ? 'vibratto-logo-light.png' : 'vibratto-logo.png'}`;
   return (
     <Link to={to} className={`logo logo--${size}`} aria-label="VIBRATTO Clothing, accueil">
-      <span className="logo__wash" aria-hidden="true" />
       <img src={src} alt="VIBRATTO Clothing" width="281" height="311" />
     </Link>
   );

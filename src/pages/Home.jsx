@@ -1,52 +1,22 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { bySlug, categories, EDITORIAL, inCategory, products } from '../data/products.js';
-import { formatDA } from '../lib/shop.js';
-import { useCart } from '../cart.jsx';
+import { categories, EDITORIAL, inCategory, photo, products } from '../data/products.js';
 import { GlassButton, Icon, Photo } from '../components/ui.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { useTitle } from '../lib/title.js';
 
-const SIGNATURE = 'blazer-croise-onyx';
-
+// Hero : une seule photo plein cadre (pas de texte), qui mène à la boutique.
 function Hero() {
-  const p = bySlug(SIGNATURE);
-  const { add } = useCart();
-  const [size, setSize] = useState('M');
+  const id = EDITORIAL.hero;
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__copy">
-        <h1 id="hero-title" className="hero__title">L’allure<br />se porte en silence.</h1>
-        <p className="hero__lead">
-          Vestes, pantalons, t-shirts, baskets et casquettes en noir profond, blanc craie et gris argent.
-          Livrés dans les 58 wilayas, payés à la livraison.
-        </p>
-
-        <div className="hero__piece">
-          <div className="hero__piece-head">
-            <Link to={`/produit/${p.slug}`} className="hero__piece-name">{p.name}</Link>
-            <span className="price">{formatDA(p.price)}</span>
-          </div>
-          <div className="size-row" role="radiogroup" aria-label="Taille">
-            {p.sizes.map((s) => (
-              <button key={s} type="button" role="radio" aria-checked={size === s} className={`size-chip${size === s ? ' is-on' : ''}`} onClick={() => setSize(s)}>{s}</button>
-            ))}
-          </div>
-          <div className="hero__actions">
-            <GlassButton tone="clear" size="lg" onClick={() => add(p.id, { size, color: p.colors[0].name })}>
-              <Icon name="bag" size={18} /> Ajouter au panier
-            </GlassButton>
-            <Link to="/boutique" className="text-link text-link--light">Toute la collection <Icon name="arrowRight" size={16} /></Link>
-          </div>
-        </div>
-      </div>
-
-      <figure className="hero__frame">
-        <span className="hero__lamp" aria-hidden="true" />
-        <Photo id={EDITORIAL.hero} alt="Homme ajustant le bouton d’une veste de costume sombre" ratio={1.25}
-          sizes="(min-width: 900px) 52vw, 100vw" eager className="hero__img" />
-        <figcaption className="hero__caption">Collection hiver · Blazer croisé Onyx</figcaption>
-      </figure>
+    <section className="hero" aria-label="VIBRATTO, collection homme">
+      <h1 className="sr-only">VIBRATTO Clothing, prêt-à-porter homme</h1>
+      <Link to="/boutique" className="hero__photo" aria-label="Découvrir la collection">
+        <picture>
+          <source media="(min-width: 900px)" srcSet={`${photo(id, 1600, 900)} 1600w, ${photo(id, 2400, 1350)} 2400w`} sizes="100vw" />
+          <img src={photo(id, 900, 1200)} srcSet={`${photo(id, 700, 933)} 700w, ${photo(id, 1100, 1466)} 1100w`} sizes="100vw"
+            alt="Homme en tenue noire et baskets blanches, photo en noir et blanc" width="900" height="1200" fetchPriority="high" />
+        </picture>
+      </Link>
     </section>
   );
 }
@@ -112,7 +82,7 @@ export default function Home() {
 
       <section className="section wrap" aria-labelledby="new-title">
         <SectionHead title={<span id="new-title">Nouvelle saison</span>} to="/boutique?tri=nouveautes">
-          Les pièces arrivées cette semaine.
+          Les dernières pièces de la collection.
         </SectionHead>
         <div className="grid">
           {fresh.map((p) => <ProductCard key={p.id} product={p} />)}
@@ -123,13 +93,13 @@ export default function Home() {
 
       <section className="maison" id="maison" aria-labelledby="maison-title">
         <div className="maison__img">
-          <Photo id={EDITORIAL.maison} alt="Chemises suspendues dans un atelier" ratio={1.15} sizes="(min-width: 900px) 50vw, 100vw" />
+          <Photo id={EDITORIAL.maison} alt="Pile de jeans noirs et gris" ratio={1.15} sizes="(min-width: 900px) 50vw, 100vw" />
         </div>
         <div className="maison__text">
           <h2 id="maison-title" className="section-title">Trois couleurs.<br />Aucune concession.</h2>
           <p>
             VIBRATTO s’est construit sur une idée simple : un homme bien habillé n’a pas besoin de logo géant ni de couleurs criardes.
-            Du noir, du blanc, du gris argent. Des coupes nettes. Des matières qu’on a envie de toucher.
+            Une base noir, blanc, gris argent, et quelques teintes naturelles. Des coupes nettes. Des matières qu’on a envie de toucher.
           </p>
           <p>
             Chaque pièce est choisie pour aller avec toutes les autres. Vous composez une tenue complète
