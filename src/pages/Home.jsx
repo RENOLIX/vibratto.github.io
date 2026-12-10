@@ -1,22 +1,42 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { categories, EDITORIAL, inCategory, products } from '../data/products.js';
 import { GlassButton, Icon, Photo } from '../components/ui.jsx';
 import ProductCard from '../components/ProductCard.jsx';
+import ScrollExpand from '../components/ScrollExpand.jsx';
 import { useTitle } from '../lib/title.js';
 
-// Hero : la photo de la boutique, plein cadre (pas de texte), qui mène à la collection.
+// Hero : la photo de la boutique part d'une petite fenêtre et s'ouvre en plein cadre au défilement.
+const narrowQuery = '(max-width: 899px)';
+function useNarrow() {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(narrowQuery).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(narrowQuery);
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return narrow;
+}
+
 function Hero() {
-  const base = import.meta.env.BASE_URL;
+  const narrow = useNarrow();
   return (
-    <section className="hero" aria-label="VIBRATTO, collection homme">
+    <section className="hero" aria-label="VIBRATTO, la boutique">
       <h1 className="sr-only">VIBRATTO Clothing, prêt-à-porter homme</h1>
-      <Link to="/boutique" className="hero__photo" aria-label="Découvrir la collection">
-        <picture>
-          <source type="image/webp" srcSet={`${base}photos/boutique-800.webp 800w, ${base}photos/boutique-1364.webp 1364w`} sizes="100vw" />
-          <img src={`${base}photos/boutique-1364.jpg`} alt="La boutique VIBRATTO : enseigne noire, vitrine éclairée et mannequins habillés devant l’entrée"
-            width="1364" height="1153" fetchPriority="high" />
-        </picture>
-      </Link>
+      <ScrollExpand
+        className="hero-expand"
+        useWindowScroll
+        src={`${import.meta.env.BASE_URL}photos/boutique-1364.webp`}
+        alt="La boutique VIBRATTO : enseigne noire, vitrine éclairée et mannequins habillés devant l’entrée"
+        scrollHint="Faites défiler"
+        startWidth={narrow ? 62 : 42}
+        startHeight={narrow ? 62 : 58}
+        startRadius={narrow ? 18 : 24}
+        overlayScrim={0}
+        scrollDistance={narrow ? 0.9 : 1.2}
+        holdDistance={narrow ? 0.2 : 0.35}
+      />
     </section>
   );
 }

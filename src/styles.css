@@ -297,19 +297,14 @@ main { background: var(--chalk); display: block; min-height: 60vh; }
 .qty output { min-width: 24px; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
 
 /* ============================ HERO / SHOWROOM ============================ */
-.showroom { background: var(--wall); position: relative; overflow: hidden; }
+.showroom { background: var(--wall); position: relative; overflow: clip; }
 /* Hero : une seule photo plein cadre */
+/* Hero : animation ScrollExpand (scène collée sous le header, mur graphite autour de la photo) */
 .hero { position: relative; }
-.hero__photo { position: relative; display: block; overflow: hidden; background: var(--wall); }
-.hero__photo img {
-  width: 100%; height: calc(100svh - var(--header-h)); min-height: 520px; max-height: 940px;
-  object-fit: cover; object-position: 50% 34%;
-  animation: lights-up 1.8s .55s var(--ease-expo) both;
-}
-.hero__photo::before { /* fondu bas vers le mur, sous les catégories */
-  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 1; pointer-events: none;
-  background: linear-gradient(180deg, transparent, var(--wall));
-}
+.hero-expand { background: var(--wall); }
+.hero-expand .scroll-expand__stage { top: var(--header-h); }
+.hero-expand .scroll-expand__media { object-position: 50% 34%; }
+.hero-expand .scroll-expand__hint { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--on-wall-2); }
 @keyframes lights-up { from { filter: brightness(.55); } to { filter: none; } }
 
 .size-row { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -643,7 +638,10 @@ body.has-lg-tabbar { padding-bottom: 0; }
   .contact, .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 899px) {
-  .hero__photo img { height: auto; aspect-ratio: 1 / 1; min-height: 0; object-position: 50% 50%; }
+  /* téléphone : la photo s'ouvre jusqu'à un carré pleine largeur, centré dans la scène */
+  .hero-expand .scroll-expand__frame { inset: auto 0; top: 50%; height: 100vw; max-height: 100%; transform: translateY(-50%); }
+  .hero-expand .scroll-expand__media { object-position: 50% 50%; }
+  .hero-expand .scroll-expand__hint { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .cat-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42vw; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 1rem; scrollbar-width: none; }
   .cat-rail::-webkit-scrollbar { display: none; }
   .cat-rail__item { scroll-snap-align: start; }
