@@ -32,6 +32,8 @@ export function authMessage(err) {
 export function SessionProvider({ children }) {
   const [user, setUser] = useState(undefined); // undefined = en cours, null = déconnecté
   const [staff, setStaff] = useState(undefined);
+  const [staffError, setStaffError] = useState(null);
+  const [attempt, setAttempt] = useState(0);
   const [setupDone, setSetupDone] = useState(undefined);
 
   useEffect(() => {
@@ -45,10 +47,32 @@ export function SessionProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    if (!user) { setStaff(user === null ? null : undefined); return undefined; }
+    if (!user) { setStaff(user === null ? null : undefined); setStaffError(null); return undefined; }
     setStaff(undefined);
-    return onSnapshot(doc(db, 'staff', user.uid), (s) => setStaff(s.exists() ? { uid: user.uid, ...s.data() } : null), () => setStaff(null));
-  }, [user]);
+    setStaffError(null);
+    // Juste après la connexion, Firebase peut refuser la toute première lecture (jeton pas encore
+    // transmis à la base) : on attend le jeton, on ignore la réponse « vide » du cache local et
+    // on réessaie avant de conclure que le compte n'a pas accès.
+    let stop = false;
+    let unsub = () => {};
+    let tries = 0;
+    const listen = async () => {
+      try { await user.getIdToken(tries > 0); } catch { /* hors ligne : on tente quand même */ }
+      if (stop) return;
+      unsub = onSnapshot(doc(db, 'staff', user.uid), (s) => {
+        if (!s.exists() && s.metadata.fromCache) return;
+        setStaffError(null);
+        setStaff(s.exists() ? { uid: user.uid, ...s.data() } : null);
+      }, (err) => {
+        if (stop) return;
+        if (tries < 4) { tries += 1; setTimeout(listen, 700 * tries); return; }
+        setStaffError(err?.code || 'unknown');
+        setStaff(null);
+      });
+    };
+    listen();
+    return () => { stop = true; unsub(); };
+  }, [user, attempt]);
 
   const signIn = useCallback((email, password) => signInWithEmailAndPassword(auth, email.trim(), password), []);
   const logout = useCallback(() => signOut(auth), []);
@@ -97,11 +121,11 @@ export function SessionProvider({ children }) {
   const value = useMemo(() => ({
     ready: Boolean(app),
     loading: user === undefined || setupDone === undefined || (user && staff === undefined),
-    user, staff, setupDone,
+    user, staff, setupDone, staffError, retry: () => setAttempt((n) => n + 1),
     isAdmin: staff?.role === 'admin',
     me: staff ? { uid: staff.uid, name: staff.name, email: staff.email } : null,
     signIn, logout, resetPassword, setupFirstAdmin, addStaff, removeStaff, setRole,
-  }), [user, staff, setupDone, signIn, logout, resetPassword, setupFirstAdmin, addStaff, removeStaff, setRole]);
+  }), [user, staff, setupDone, staffError, signIn, logout, resetPassword, setupFirstAdmin, addStaff, removeStaff, setRole]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

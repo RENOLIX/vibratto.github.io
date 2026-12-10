@@ -63,6 +63,13 @@ export default function Login({ unconfigured }) {
             <h1 className="alogin__title">Panel non relié</h1>
             <p className="alogin__lead">La clé Firebase du site manque encore (fichier <code>src/firebase-config.js</code>). Une fois ajoutée, cette page affiche la connexion.</p>
           </div>
+        ) : noAccess && s.staffError ? (
+          <div className="alogin__card">
+            <h1 className="alogin__title">Vérification impossible</h1>
+            <p className="alogin__lead">Connecté en tant que <b>{s.user.email}</b>, mais la base n’a pas répondu (réseau lent ?). Vos droits ne sont pas en cause.</p>
+            <Btn icon="check" onClick={s.retry}>Réessayer</Btn>
+            <Btn variant="line" icon="logout" onClick={s.logout}>Se déconnecter</Btn>
+          </div>
         ) : noAccess ? (
           <div className="alogin__card">
             <h1 className="alogin__title">Accès retiré</h1>
