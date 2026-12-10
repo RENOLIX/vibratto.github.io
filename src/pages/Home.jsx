@@ -27,7 +27,7 @@ function Hero() {
       <ScrollExpand
         className="hero-expand"
         useWindowScroll
-        src={`${import.meta.env.BASE_URL}photos/boutique-1364.webp`}
+        src={`${import.meta.env.BASE_URL}photos/${narrow ? 'boutique-mobile.webp' : 'boutique-1364.webp'}`}
         alt="La boutique VIBRATTO : enseigne noire, vitrine éclairée et mannequins habillés devant l’entrée"
         scrollHint="Faites défiler"
         startWidth={narrow ? 62 : 42}

@@ -638,8 +638,8 @@ body.has-lg-tabbar { padding-bottom: 0; }
   .contact, .faq { grid-template-columns: 1fr; }
 }
 @media (max-width: 899px) {
-  /* téléphone : la photo s'ouvre jusqu'à un carré pleine largeur, centré dans la scène */
-  .hero-expand .scroll-expand__frame { inset: auto 0; top: 50%; height: 100vw; max-height: 100%; transform: translateY(-50%); }
+  /* téléphone : photo verticale (3:4) qui s'ouvre en pleine largeur, centrée dans la scène */
+  .hero-expand .scroll-expand__frame { inset: auto 0; top: 50%; height: calc(100vw * 4 / 3); max-height: 100%; transform: translateY(-50%); }
   .hero-expand .scroll-expand__media { object-position: 50% 50%; }
   .hero-expand .scroll-expand__hint { bottom: calc(100px + env(safe-area-inset-bottom)); }
   .cat-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42vw; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 1rem; scrollbar-width: none; }
