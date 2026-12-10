@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BRANDS } from '../components/BrandMarquee.jsx';
 import { Photo } from '../components/ui.jsx';
 import { colorFromName, orderSizes, PALETTE, SIZE_SETS, slugify } from './catalog-presets.js';
 import { deletePhotos, deleteProduct, saveProduct, uploadPhoto } from './data.js';
@@ -226,7 +227,7 @@ function EditorForm({ product, products, categories, brands, onClose }) {
             <button type="button" className="aphoto aphoto--add" onClick={() => fileInput.current?.click()}>
               <Icon name="imagePlus" size={26} stroke={1.4} />
               <span>Ajouter des photos</span>
-              <small>JPG, PNG, HEIC… compressées automatiquement</small>
+              <small>Carrées de préférence (ex : 500 × 500), affichées en entier</small>
             </button>
             <input ref={fileInput} type="file" accept="image/*" multiple hidden
               onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
@@ -241,13 +242,8 @@ function EditorForm({ product, products, categories, brands, onClose }) {
             <Field label="Nom du produit" error={errors.name} className="span2">
               {(id) => <input id={id} className="ainput" value={f.name} onChange={(e) => set({ name: e.target.value })} placeholder="Ex : Veste en cuir Biker" />}
             </Field>
-            <Field label="Marque" optional>
-              {(id) => (
-                <>
-                  <input id={id} className="ainput" value={f.brand} onChange={(e) => set({ brand: e.target.value })} list="brand-list" placeholder="Ex : VIBRATTO" />
-                  <datalist id="brand-list">{brands.map((b) => <option key={b} value={b} />)}</datalist>
-                </>
-              )}
+            <Field label="Marque" optional hint="Choisissez dans la liste ou tapez les premières lettres.">
+              {(id) => <BrandPicker id={id} value={f.brand} onChange={(brand) => set({ brand })} extra={brands} />}
             </Field>
             <Field label="Catégorie" error={errors.category}>
               {(id) => (
@@ -360,5 +356,67 @@ function EditorForm({ product, products, categories, brands, onClose }) {
         {dirty && <p className="aform__dirty">Modifications non enregistrées</p>}
       </div>
     </Sheet>
+  );
+}
+
+// ---------- Marque : liste déroulante avec recherche (marques du bandeau + celles déjà utilisées) ----------
+const fold = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+export function BrandPicker({ id, value, onChange, extra }) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const [query, setQuery] = useState(null); // null = on affiche toute la liste
+  const box = useRef(null);
+  const list = useRef(null);
+  const all = [...new Set([...BRANDS.map((b) => b.name), ...extra])].sort((a, b) => a.localeCompare(b, 'fr'));
+  const q = fold(query ?? '').trim();
+  const options = q
+    ? [...all.filter((b) => fold(b).startsWith(q)), ...all.filter((b) => !fold(b).startsWith(q) && fold(b).includes(q))]
+    : all;
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const out = (e) => { if (!box.current?.contains(e.target)) { setOpen(false); setQuery(null); } };
+    document.addEventListener('pointerdown', out);
+    return () => document.removeEventListener('pointerdown', out);
+  }, [open]);
+  useEffect(() => { list.current?.children[active]?.scrollIntoView({ block: 'nearest' }); }, [active, open]);
+
+  const pick = (b) => { onChange(b); setOpen(false); setQuery(null); };
+  const onKey = (e) => {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((i) => Math.min(i + 1, options.length - 1)); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive((i) => Math.max(i - 1, 0)); }
+    else if (e.key === 'Enter' && open) { e.preventDefault(); if (options[active]) pick(options[active]); else setOpen(false); }
+    else if (e.key === 'Escape' && open) { e.stopPropagation(); e.nativeEvent.stopImmediatePropagation(); setOpen(false); setQuery(null); }
+  };
+
+  return (
+    <div className="acombo" ref={box}>
+      <div className="acombo__field">
+        <input id={id} className="ainput" value={value} role="combobox" aria-expanded={open} aria-controls={`${id}-list`} aria-autocomplete="list"
+          autoComplete="off" placeholder="Choisir ou taper une marque"
+          aria-activedescendant={open && options[active] ? `${id}-o${active}` : undefined}
+          onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={onKey}
+          onChange={(e) => { onChange(e.target.value); setQuery(e.target.value); setActive(0); setOpen(true); }} />
+        <button type="button" className="acombo__toggle" tabIndex={-1} aria-label="Afficher toutes les marques"
+          onClick={() => { setQuery(null); setOpen((o) => !o); }}>
+          <Icon name="chevronDown" size={16} />
+        </button>
+      </div>
+      {open && (
+        <ul className="acombo__list" id={`${id}-list`} role="listbox" ref={list}>
+          {options.map((b, i) => (
+            <li key={b} id={`${id}-o${i}`} role="option" aria-selected={b === value}
+              className={`acombo__opt${i === active ? ' is-active' : ''}${b === value ? ' is-on' : ''}`}
+              onPointerDown={(e) => e.preventDefault()} onClick={() => pick(b)} onMouseEnter={() => setActive(i)}>
+              {b}{b === value && <Icon name="check" size={16} />}
+            </li>
+          ))}
+          {options.length === 0 && (
+            <li className="acombo__empty">Nouvelle marque : « {query} » sera enregistrée telle quelle.</li>
+          )}
+        </ul>
+      )}
+    </div>
   );
 }

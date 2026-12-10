@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard.jsx';
 import { Icon, Photo } from '../components/ui.jsx';
 import { useTitle } from '../lib/title.js';
 import NotFound from './NotFound.jsx';
+import { useCatalogVersion } from '../lib/catalog.js';
 
 const SORTS = [
   { id: 'selection', label: 'Sélection' },
@@ -15,6 +16,7 @@ const SORTS = [
 const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 function useSorted(list, sort, q) {
+  const version = useCatalogVersion(); // le catalogue Firebase remplit la liste après coup
   return useMemo(() => {
     let out = [...list];
     if (q) {
@@ -25,7 +27,7 @@ function useSorted(list, sort, q) {
     if (sort === 'prix-asc') out.sort((a, b) => a.price - b.price);
     if (sort === 'prix-desc') out.sort((a, b) => b.price - a.price);
     return out;
-  }, [list, sort, q]);
+  }, [list, sort, q, version]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 function Toolbar({ count, params, setParams, withSearch }) {
@@ -115,7 +117,8 @@ export function Category() {
   const { slug } = useParams();
   const cat = categoryBySlug(slug);
   const [params, setParams] = useSearchParams();
-  const base = useMemo(() => products.filter((p) => p.category === slug), [slug]);
+  const version = useCatalogVersion();
+  const base = useMemo(() => products.filter((p) => p.category === slug), [slug, version]); // eslint-disable-line react-hooks/exhaustive-deps
   const list = useSorted(base, params.get('tri'), null);
   useTitle(cat ? cat.title : 'Introuvable');
   if (!cat) return <NotFound />;

@@ -598,3 +598,26 @@ a.arow:hover { background: #faf9f6; }
 
 .adm-boot { min-height: 100vh; display: grid; place-items: center; background: var(--chalk); }
 .adm-boot__mark { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--ink); animation: a-spin .8s linear infinite; }
+
+/* ---------- Liste déroulante avec recherche (marque) ---------- */
+.acombo { position: relative; }
+.acombo__field { position: relative; }
+.acombo__field .ainput { padding-right: 2.8rem; }
+.acombo__toggle { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; color: var(--ink-2); border-radius: 8px; }
+.acombo__list {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); max-height: 264px; overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: .35rem; list-style: none; background: #fff; border: 1px solid var(--line-strong); border-radius: 12px;
+  box-shadow: 0 16px 40px -16px rgba(20, 20, 20, .35); animation: a-fade .12s ease-out;
+}
+.acombo__opt { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 42px; padding: 0 .75rem; border-radius: 8px; cursor: pointer; font-size: 15px; }
+.acombo__opt.is-active { background: var(--chalk); }
+.acombo__opt.is-on { font-weight: 500; }
+.acombo__empty { padding: .7rem .75rem; font-size: 13.5px; color: var(--a-ink-3); }
+
+/* ---------- Photos produit carrées, en entier (comme sur le site) ---------- */
+.apiece__photo, .aphoto, .arow__thumb, .astock-row__thumb, .aorder__thumb { aspect-ratio: 1 / 1; background: #fff; }
+.apiece__photo img, .aphoto img, .arow__thumb img, .astock-row__thumb img, .aorder__thumb img { object-fit: contain; }
+.apiece__photo .photo-wait, .aphoto .photo-wait, .arow__thumb .photo-wait, .astock-row__thumb .photo-wait, .aorder__thumb .photo-wait { aspect-ratio: 1 / 1; }
+.apiece--skel .askel--photo, .aeditor-wait .askel--photo { aspect-ratio: 1 / 1; }
+.aphoto--add { background: var(--chalk); }
+.aphoto--up.is-error { background: #f6e6e3; }

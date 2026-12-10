@@ -1,6 +1,6 @@
 // Bandeau des marques : logos d'origine qui défilent sans arrêt, fondus blancs sur les deux bords.
 // Fichiers dans public/brands (Wikimedia Commons / Simple Icons). Sans fichier : marque écrite en texte.
-const BRANDS = [
+export const BRANDS = [
   { slug: 'loro-piana', name: 'Loro Piana', h: 34 },
   { slug: 'hermes', name: 'Hermès', h: 40 },
   { slug: 'dior', name: 'Dior', h: 30 },

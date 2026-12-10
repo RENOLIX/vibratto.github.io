@@ -787,3 +787,14 @@ body.has-lg-tabbar { padding-bottom: 0; }
 .pdp-wait { min-height: 70vh; margin-top: 1.5rem; background: var(--stone); animation: photo-wait 1.4s ease-in-out infinite;
   background: linear-gradient(100deg, var(--stone) 30%, #f1efea 50%, var(--stone) 70%) 0 0 / 300% 100%; }
 .adm-boot { min-height: 100vh; background: var(--chalk); }
+
+/* ---------- Photos produit : carrées et affichées en entier (format des photos de la boutique, 500 × 500) ---------- */
+.pcard__media { aspect-ratio: 1 / 1; background: #fff; }
+.pcard__img { object-fit: contain; }
+.gallery__slide { background: #fff; }
+.gallery__slide img { aspect-ratio: 1 / 1; object-fit: contain; background: #fff; }
+.mini-line__img img, .cart-line__img img, .sum-items__img img { aspect-ratio: 1 / 1; object-fit: contain; background: #fff; }
+.pcard__media .photo-wait, .gallery__slide .photo-wait { aspect-ratio: 1 / 1; }
+@media (max-width: 899px) {
+  .gallery__slide img { aspect-ratio: 1 / 1; width: 100%; height: auto; max-height: 62svh; }
+}
