@@ -47,7 +47,7 @@ export function scrollToEl(el) {
 const REVEAL = [
   '.section-head', '.grid > *', '.shelf__track > *', '.cat-rail__item', '.maison__img', '.maison__text',
   '.closing__inner', '.site-footer__sign', '.site-footer__cols > *', '.page-head', '.cat-hero__copy',
-  '.pdp__panel > *', '.cart-layout > *', '.checkout > *', '.contact > *', '.faq > *',
+  '.cart-layout > *', '.checkout > *', '.contact > *', '.faq > *',
 ].join(',');
 
 // useLayoutEffect : les blocs sont masqués AVANT le premier affichage (sinon la page apparaît
@@ -55,6 +55,8 @@ const REVEAL = [
 export function useReveal(key) {
   useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    // Page produit : tout est affiché d'emblée, sans apparition au défilement.
+    if (String(key).startsWith('/produit/')) return undefined;
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;

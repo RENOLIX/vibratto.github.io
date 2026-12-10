@@ -798,3 +798,12 @@ body.has-lg-tabbar { padding-bottom: 0; }
 @media (max-width: 899px) {
   .gallery__slide img { aspect-ratio: 1 / 1; width: 100%; height: auto; max-height: 62svh; }
 }
+
+/* Page produit : photo centrée dans sa colonne et plus grande (carrée) */
+.gallery { justify-self: center; width: min(100%, 680px, calc(100svh - var(--header-h) - 3rem)); }
+@media (max-width: 899px) { .gallery { width: auto; justify-self: stretch; } }
+
+/* Téléphone : cartes produit épurées, sans badge ni ajout rapide */
+@media (max-width: 899px) {
+  .pcard .tag, .pcard__quick { display: none; }
+}
