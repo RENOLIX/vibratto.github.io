@@ -96,19 +96,26 @@ export function Select({ value, onChange, children, label, className = '' }) {
 /** Panneau latéral (plein écran sur téléphone). Échap ou clic à côté ferme, sauf pendant un envoi. */
 export function Sheet({ open, onClose, title, sub, children, footer, wide, locked }) {
   const ref = useRef(null);
+  // onClose / locked changent à chaque frappe : on les lit via une ref pour que l'ouverture
+  // (focus, verrouillage du défilement) ne se rejoue qu'à l'ouverture réelle du panneau.
+  const live = useRef({ onClose, locked });
+  live.current = { onClose, locked };
   useEffect(() => {
     if (!open) return undefined;
     const prev = document.activeElement;
-    const onKey = (e) => { if (e.key === 'Escape' && !locked) onClose(); };
+    const onKey = (e) => { if (e.key === 'Escape' && !live.current.locked) live.current.onClose(); };
     document.addEventListener('keydown', onKey);
     document.documentElement.classList.add('adm-locked');
-    requestAnimationFrame(() => ref.current?.focus());
+    const raf = requestAnimationFrame(() => {
+      if (!ref.current?.contains(document.activeElement)) ref.current?.focus();
+    });
     return () => {
+      cancelAnimationFrame(raf);
       document.removeEventListener('keydown', onKey);
       document.documentElement.classList.remove('adm-locked');
       prev?.focus?.();
     };
-  }, [open, onClose, locked]);
+  }, [open]);
   if (!open) return null;
   return (
     <div className="asheet-root">
