@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { photo, srcSet } from '../data/products.js';
+import { isMedia, useMedia } from '../lib/media.js';
 
 /* ---------- Icônes (tracés Lucide, 24×24, trait) ---------- */
 const PATHS = {
@@ -80,8 +81,19 @@ export function Logo({ size = 'md', to = '/', light = false }) {
   );
 }
 
-/* ---------- Image produit Unsplash, responsive ---------- */
+/* ---------- Image produit : photo de l'admin (m:…), fichier du site ou Unsplash ---------- */
+function MediaPhoto({ id, alt, ratio, className, eager }) {
+  const src = useMedia(id);
+  if (!src) return <span className={`${className} photo-wait`} role={alt ? 'img' : undefined} aria-label={alt || undefined} />;
+  return <img className={className} src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height={Math.round(1200 * ratio)} />;
+}
+
 export function Photo({ id, alt, ratio = 1.25, sizes = '(min-width: 900px) 25vw, 50vw', className = '', eager = false }) {
+  if (!id) return <span className={`${className} photo-wait photo-wait--empty`} aria-hidden="true" />;
+  if (isMedia(id)) return <MediaPhoto id={id} alt={alt} ratio={ratio} className={className} eager={eager} />;
+  if (id.startsWith('data:') || id.startsWith('http')) {
+    return <img className={className} src={id} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />;
+  }
   if (id.includes('.')) {
     return (
       <img className={className} src={`${import.meta.env.BASE_URL}${id}`} sizes={sizes} alt={alt}

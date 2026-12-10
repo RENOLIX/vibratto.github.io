@@ -765,3 +765,25 @@ body.has-lg-tabbar { padding-bottom: 0; }
 /* Crédit du créateur du site, bas du pied de page */
 .site-footer__credit { color: inherit; font-weight: 600; letter-spacing: .08em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .25s; }
 .site-footer__credit:hover, .site-footer__credit:focus-visible { text-decoration-color: currentColor; }
+
+/* ---------- Catalogue Firebase : photos en chargement, stock ---------- */
+.photo-wait {
+  display: block; width: 100%; height: 100%; min-height: 100%; aspect-ratio: 4 / 5;
+  background: linear-gradient(100deg, var(--stone) 30%, #f1efea 50%, var(--stone) 70%) 0 0 / 300% 100%;
+  animation: photo-wait 1.4s ease-in-out infinite;
+}
+.photo-wait--empty { animation: none; background: var(--stone); }
+@keyframes photo-wait { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .photo-wait { animation: none; } }
+.tag--out { background: var(--ink); color: var(--chalk); border-color: var(--ink); }
+.pdp__new--out { color: var(--danger); }
+.pdp__low { margin-top: .75rem; font-size: 14px; color: var(--ink-2); }
+.size-chip.is-out { color: var(--silver); border-style: dashed; text-decoration: line-through; text-decoration-thickness: 1px; cursor: not-allowed; }
+.size-chip.is-out:hover { border-color: var(--line-strong); }
+.size-chip.is-out input { cursor: not-allowed; }
+.ship-mode.is-off { opacity: .5; }
+.ship-mode.is-off input { cursor: not-allowed; }
+.select--field select:disabled { color: var(--ink-3); cursor: not-allowed; }
+.pdp-wait { min-height: 70vh; margin-top: 1.5rem; background: var(--stone); animation: photo-wait 1.4s ease-in-out infinite;
+  background: linear-gradient(100deg, var(--stone) 30%, #f1efea 50%, var(--stone) 70%) 0 0 / 300% 100%; }
+.adm-boot { min-height: 100vh; background: var(--chalk); }

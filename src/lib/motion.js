@@ -10,15 +10,25 @@ export function initSmoothScroll() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
   lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1, smoothWheel: true, allowNestedScroll: true });
   window.__lenis = lenis;
-  const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+  const inst = lenis;
+  const raf = (t) => { if (lenis !== inst) return; inst.raf(t); requestAnimationFrame(raf); };
   requestAnimationFrame(raf);
 
   // Tiroirs / panier ouverts (html.is-locked) : la page ne bouge plus.
   const root = document.documentElement;
   new MutationObserver(() => {
+    if (!lenis) return;
     if (root.classList.contains('is-locked')) lenis.stop(); else lenis.start();
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   return lenis;
+}
+
+/** Le panel admin défile nativement (listes, panneaux) : on coupe le défilement fluide. */
+export function destroySmoothScroll() {
+  if (!lenis) return;
+  lenis.destroy();
+  lenis = null;
+  window.__lenis = null;
 }
 
 export function scrollToTop() {

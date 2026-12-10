@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useCart } from '../cart.jsx';
-import { formatDA, normalizePhone, saveOrder, shippingFee, WILAYAS } from '../lib/shop.js';
+import { formatDA, normalizePhone, rateOf, saveOrder, shippingFee, WILAYAS } from '../lib/shop.js';
 import { GlassButton, Icon, Photo } from '../components/ui.jsx';
 import { useTitle } from '../lib/title.js';
 
@@ -13,7 +13,8 @@ function validate(f) {
   if (!normalizePhone(f.phone)) e.phone = 'Numéro mobile algérien attendu : 05, 06 ou 07 suivi de 8 chiffres.';
   if (f.email && !/^\S+@\S+\.\S+$/.test(f.email)) e.email = 'Cette adresse e-mail semble incomplète.';
   if (!f.wilayaCode) e.wilayaCode = 'Choisissez votre wilaya.';
-  if (f.commune.trim().length < 2) e.commune = 'Indiquez votre commune.';
+  if (!f.commune) e.commune = 'Choisissez votre commune.';
+  if (f.wilayaCode && shippingFee(f.wilayaCode, f.mode) === null) e.mode = 'Ce mode de livraison n’est pas proposé dans cette wilaya.';
   if (f.mode === 'domicile' && f.address.trim().length < 5) e.address = 'Indiquez une adresse pour la livraison à domicile.';
   return e;
 }
@@ -35,33 +36,51 @@ export default function Checkout() {
   const [f, setF] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   if (!items.length && !sending) return <Navigate to="/panier" replace />;
 
   const fee = shippingFee(f.wilayaCode, f.mode);
   const total = subtotal + (fee || 0);
+  const wilaya = WILAYAS.find((x) => x.code === f.wilayaCode);
+  const rate = f.wilayaCode ? rateOf(f.wilayaCode) : null;
   const set = (k) => (e) => {
-    setF((v) => ({ ...v, [k]: e.target.value }));
+    const value = e.target.value;
+    setF((v) => {
+      const next = { ...v, [k]: value };
+      if (k === 'wilayaCode') {
+        next.commune = '';
+        // mode non proposé dans la nouvelle wilaya : on bascule sur l'autre
+        const rr = value ? rateOf(value) : null;
+        if (rr && rr[next.mode] === null) next.mode = next.mode === 'bureau' ? 'domicile' : 'bureau';
+      }
+      return next;
+    });
     if (errors[k]) setErrors((x) => ({ ...x, [k]: undefined }));
   };
   const aria = (k) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `${k}-err` : undefined });
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
     const errs = validate(f);
     setErrors(errs);
     const first = Object.keys(errs)[0];
     if (first) { document.getElementById(first)?.focus(); return; }
     setSending(true);
-    const w = WILAYAS.find((x) => x.code === f.wilayaCode);
-    const order = saveOrder({
-      customer: { fullName: f.fullName.trim(), phone: normalizePhone(f.phone), email: f.email.trim() || null },
-      shipping: { wilayaCode: f.wilayaCode, wilaya: w.name, commune: f.commune.trim(), address: f.mode === 'domicile' ? f.address.trim() : null, mode: f.mode, fee },
-      items: items.map((l) => ({ productId: l.id, slug: l.product.slug, brand: l.product.brand, name: `${l.product.brand} ${l.product.name}`, color: l.color, size: l.size, qty: l.qty, unitPrice: l.product.price, lineTotal: l.lineTotal })),
-      subtotal, total, note: f.note.trim() || null,
-    });
-    clear();
-    navigate(`/commande/${order.id}`, { replace: true });
+    setFailed(false);
+    try {
+      const order = await saveOrder({
+        customer: { fullName: f.fullName.trim(), phone: normalizePhone(f.phone), email: f.email.trim() || null },
+        shipping: { wilayaCode: f.wilayaCode, wilaya: wilaya.name, commune: f.commune, address: f.mode === 'domicile' ? f.address.trim() : null, mode: f.mode, fee },
+        items: items.map((l) => ({ productId: l.id, slug: l.product.slug, brand: l.product.brand, name: `${l.product.brand} ${l.product.name}`.trim(), image: l.product.images[0] || null, color: l.color, size: l.size, qty: l.qty, unitPrice: l.product.price, lineTotal: l.lineTotal })),
+        subtotal, total, note: f.note.trim() || null,
+      });
+      clear();
+      navigate(`/commande/${order.id}`, { replace: true });
+    } catch {
+      setSending(false);
+      setFailed(true);
+    }
   };
 
   return (
@@ -96,11 +115,11 @@ export default function Checkout() {
                 { id: 'domicile', title: 'À domicile', text: 'Le livreur vient à votre adresse.', icon: 'home' },
                 { id: 'bureau', title: 'Au bureau (stop desk)', text: 'Vous récupérez le colis à l’agence.', icon: 'store' },
               ].map((m) => (
-                <label key={m.id} className={`ship-mode${f.mode === m.id ? ' is-on' : ''}`}>
-                  <input type="radio" name="mode" value={m.id} checked={f.mode === m.id} onChange={set('mode')} />
+                <label key={m.id} className={`ship-mode${f.mode === m.id ? ' is-on' : ''}${rate && rate[m.id] === null ? ' is-off' : ''}`}>
+                  <input type="radio" name="mode" value={m.id} checked={f.mode === m.id} onChange={set('mode')} disabled={Boolean(rate) && rate[m.id] === null} />
                   <Icon name={m.icon} size={20} />
-                  <span><b>{m.title}</b><small>{m.text}</small></span>
-                  <span className="price">{f.wilayaCode ? formatDA(shippingFee(f.wilayaCode, m.id)) : '—'}</span>
+                  <span><b>{m.title}</b><small>{rate && rate[m.id] === null ? 'Non proposé dans cette wilaya.' : m.text}</small></span>
+                  <span className="price">{rate && rate[m.id] !== null ? (rate[m.id] === 0 ? 'Offerte' : formatDA(rate[m.id])) : '—'}</span>
                 </label>
               ))}
             </div>
@@ -115,7 +134,13 @@ export default function Checkout() {
                 </div>
               </Field>
               <Field id="commune" label="Commune" error={errors.commune}>
-                <input id="commune" autoComplete="address-level2" value={f.commune} onChange={set('commune')} {...aria('commune')} />
+                <div className="select select--field">
+                  <select id="commune" value={f.commune} onChange={set('commune')} disabled={!wilaya} {...aria('commune')}>
+                    <option value="">{wilaya ? 'Choisir…' : 'Choisissez d’abord la wilaya'}</option>
+                    {wilaya?.communes.map((c) => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                  <Icon name="chevronDown" size={16} />
+                </div>
               </Field>
             </div>
             {f.mode === 'domicile' && (
@@ -141,11 +166,13 @@ export default function Checkout() {
             ))}
           </ul>
           <div className="sum-row"><span>Sous-total</span><span className="price">{formatDA(subtotal)}</span></div>
-          <div className="sum-row"><span>Livraison</span><span className={fee ? 'price' : 'muted'}>{fee ? formatDA(fee) : 'Choisissez la wilaya'}</span></div>
+          <div className="sum-row"><span>Livraison</span><span className={fee !== null ? 'price' : 'muted'}>{fee === null ? 'Choisissez la wilaya' : fee === 0 ? 'Offerte' : formatDA(fee)}</span></div>
           <div className="sum-row sum-row--big"><span>Total à payer à la livraison</span><span className="price">{formatDA(total)}</span></div>
           <GlassButton type="submit" block size="lg" disabled={sending}>
             {sending ? 'Envoi…' : <>Confirmer la commande <Icon name="check" size={18} /></>}
           </GlassButton>
+          {errors.mode && <p className="field-error center" role="alert">{errors.mode}</p>}
+          {failed && <p className="field-error center" role="alert">La commande n’est pas partie (connexion ?). Vérifiez votre réseau et réessayez : rien n’a été débité.</p>}
           <p className="muted small center">En confirmant, vous acceptez d’être appelé pour valider la livraison.</p>
         </aside>
       </form>

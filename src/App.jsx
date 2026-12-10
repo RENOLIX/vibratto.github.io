@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { CartProvider } from './cart.jsx';
 import { CartDrawer, Footer, Header, TabBar } from './components/layout.jsx';
@@ -9,8 +9,14 @@ import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import { Contact, NotFoundPage, OrderConfirmed } from './pages/misc.jsx';
 import { initSmoothScroll, scrollToEl, scrollToTop, useReveal } from './lib/motion.js';
+import { startCatalog, useCatalog } from './lib/catalog.js';
 
-initSmoothScroll();
+// Panel admin : chargé à part, seulement quand on ouvre /admin.
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'));
+
+const isAdminPath = (p) => p === '/admin' || p.startsWith('/admin/');
+
+startCatalog();
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -25,7 +31,9 @@ function ScrollManager() {
   return null;
 }
 
-export default function App() {
+function Storefront() {
+  useCatalog(); // redessine la boutique à chaque mise à jour du catalogue
+  useEffect(() => { initSmoothScroll(); }, []);
   return (
     <CartProvider>
       <ScrollManager />
@@ -49,4 +57,16 @@ export default function App() {
       <TabBar />
     </CartProvider>
   );
+}
+
+export default function App() {
+  const { pathname } = useLocation();
+  if (isAdminPath(pathname)) {
+    return (
+      <Suspense fallback={<div className="adm-boot" aria-busy="true" />}>
+        <AdminApp />
+      </Suspense>
+    );
+  }
+  return <Storefront />;
 }

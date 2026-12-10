@@ -1,25 +1,31 @@
 // Outils de la boutique : prix, livraison, commandes et messages.
-// Commandes et messages sont enregistrés dans le navigateur (localStorage) avec un format
-// stable, prêt à être envoyé au back-office admin quand il existera (voir saveOrder).
+// Les commandes partent dans Firebase (admin) ; une copie reste sur l'appareil du client.
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { db } from './firebase.js';
 
 export const formatDA = (n) => `${Math.round(n).toLocaleString('fr-FR').replace(/ | /g, ' ')} DA`;
 
-export const WILAYAS = [
-  'Adrar', 'Chlef', 'Laghouat', 'Oum El Bouaghi', 'Batna', 'Béjaïa', 'Biskra', 'Béchar', 'Blida', 'Bouira',
-  'Tamanrasset', 'Tébessa', 'Tlemcen', 'Tiaret', 'Tizi Ouzou', 'Alger', 'Djelfa', 'Jijel', 'Sétif', 'Saïda',
-  'Skikda', 'Sidi Bel Abbès', 'Annaba', 'Guelma', 'Constantine', 'Médéa', 'Mostaganem', "M'Sila", 'Mascara', 'Ouargla',
-  'Oran', 'El Bayadh', 'Illizi', 'Bordj Bou Arréridj', 'Boumerdès', 'El Tarf', 'Tindouf', 'Tissemsilt', 'El Oued', 'Khenchela',
-  'Souk Ahras', 'Tipaza', 'Mila', 'Aïn Defla', 'Naâma', 'Aïn Témouchent', 'Ghardaïa', 'Relizane', 'Timimoun', 'Bordj Badji Mokhtar',
-  'Ouled Djellal', 'Béni Abbès', 'In Salah', 'In Guezzam', 'Touggourt', 'Djanet', "El M'Ghair", 'El Meniaa',
-].map((name, i) => ({ code: String(i + 1).padStart(2, '0'), name }));
+export { WILAYAS } from '../data/algeria.js';
 
-// Tarifs de livraison PROVISOIRES (à remplacer par ceux du transporteur).
+// Tarifs de livraison : réglés dans l'admin (page Livraison, document settings/shipping).
+// En attendant, tarifs par zone (Alger / Nord / Sud), à ajuster dans l'admin.
 const SOUTH = new Set(['01', '08', '11', '30', '33', '37', '39', '47', '49', '50', '52', '53', '54', '55', '56', '57', '58']);
+export function defaultRate(code) {
+  const zone = code === '16' ? 'alger' : SOUTH.has(code) ? 'sud' : 'nord';
+  return { alger: { domicile: 400, bureau: 300 }, nord: { domicile: 700, bureau: 450 }, sud: { domicile: 1100, bureau: 750 } }[zone];
+}
+let rates = null;
+export function setShippingRates(r) { rates = r && typeof r === 'object' ? r : null; }
+/** Tarif d'une wilaya : { domicile, bureau } ; une valeur null = mode non proposé. */
+export function rateOf(code) {
+  const r = rates?.[code];
+  if (!r) return defaultRate(code);
+  const n = (v) => (v === null || v === '' || v === undefined ? null : Number(v));
+  return { domicile: n(r.domicile), bureau: n(r.bureau) };
+}
 export function shippingFee(wilayaCode, mode) {
   if (!wilayaCode) return null;
-  const zone = wilayaCode === '16' ? 'alger' : SOUTH.has(wilayaCode) ? 'sud' : 'nord';
-  const table = { alger: { domicile: 400, bureau: 300 }, nord: { domicile: 700, bureau: 450 }, sud: { domicile: 1100, bureau: 750 } };
-  return table[zone][mode === 'bureau' ? 'bureau' : 'domicile'];
+  return rateOf(wilayaCode)[mode === 'bureau' ? 'bureau' : 'domicile'];
 }
 
 // Téléphone mobile algérien : 05, 06 ou 07 + 8 chiffres (avec ou sans +213)
@@ -39,13 +45,20 @@ function orderId() {
   return `VB-${ymd}-${rnd}`;
 }
 
-/** Enregistre une commande. Format pensé pour l'admin :
- * { id, createdAt, status: 'nouvelle', customer{fullName, phone, email}, shipping{wilayaCode, wilaya, commune, address, mode, fee},
- *   items[{productId, slug, name, color, size, qty, unitPrice, lineTotal}], subtotal, total, note, payment: 'livraison' } */
-export function saveOrder(order) {
-  const full = { id: orderId(), createdAt: new Date().toISOString(), status: 'nouvelle', payment: 'livraison', ...order };
-  write('vibratto.orders', [full, ...read('vibratto.orders')]);
-  return full;
+/** Enregistre une commande dans Firebase (collection orders, lue par l'admin) et en garde une copie
+ * sur l'appareil pour la page de confirmation. Format :
+ * { number, createdAt, status: 'nouvelle', payment: 'livraison', customer{fullName, phone, email}, shipping{wilayaCode, wilaya, commune, address, mode, fee},
+ *   items[{productId, slug, brand, name, image, color, size, qty, unitPrice, lineTotal}], subtotal, total, note, stockApplied, history[] } */
+export async function saveOrder(order) {
+  const number = orderId();
+  const now = new Date().toISOString();
+  const full = { number, status: 'nouvelle', payment: 'livraison', stockApplied: false, ...order, history: [{ status: 'nouvelle', at: now, by: 'client' }] };
+  if (db) {
+    await setDoc(doc(db, 'orders', number), { ...full, createdAt: serverTimestamp() });
+  }
+  const local = { ...full, id: number, createdAt: now };
+  write('vibratto.orders', [local, ...read('vibratto.orders')].slice(0, 30));
+  return local;
 }
 export const getOrder = (id) => read('vibratto.orders').find((o) => o.id === id);
 

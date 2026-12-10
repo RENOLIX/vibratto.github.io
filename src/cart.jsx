@@ -1,13 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { byId } from './data/products.js';
+import { useCatalogVersion } from './lib/catalog.js';
 
 const CartCtx = createContext(null);
 const KEY = 'vibratto.cart';
 
 function load() {
   try {
+    // Le catalogue arrive de Firebase après le premier affichage : on garde toutes les lignes,
+    // celles dont le produit n'existe plus sont simplement ignorées dans le calcul du panier.
     const raw = JSON.parse(localStorage.getItem(KEY)) || [];
-    return raw.filter((l) => byId(l.id) && l.qty > 0);
+    return raw.filter((l) => l && l.id && l.qty > 0);
   } catch {
     return [];
   }
@@ -15,6 +18,7 @@ function load() {
 
 export function CartProvider({ children }) {
   const [lines, setLines] = useState(load);
+  const catalogVersion = useCatalogVersion();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState(null);
 
@@ -40,19 +44,19 @@ export function CartProvider({ children }) {
   const clear = useCallback(() => setLines([]), []);
 
   const value = useMemo(() => {
-    const items = lines.map((l) => {
+    const items = lines.flatMap((l) => {
       const p = byId(l.id);
-      return { ...l, product: p, lineTotal: p.price * l.qty };
+      return p ? [{ ...l, product: p, lineTotal: p.price * l.qty }] : [];
     });
     return {
       items,
-      count: lines.reduce((s, l) => s + l.qty, 0),
+      count: items.reduce((s, l) => s + l.qty, 0),
       subtotal: items.reduce((s, l) => s + l.lineTotal, 0),
       add, setQty, remove, clear,
       drawerOpen, openDrawer: () => setDrawerOpen(true), closeDrawer: () => setDrawerOpen(false),
       lastAdded,
     };
-  }, [lines, add, setQty, remove, clear, drawerOpen, lastAdded]);
+  }, [lines, add, setQty, remove, clear, drawerOpen, lastAdded, catalogVersion]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return <CartCtx.Provider value={value}>{children}</CartCtx.Provider>;
 }

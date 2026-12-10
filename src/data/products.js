@@ -1,5 +1,4 @@
 // Catalogue VIBRATTO. Prix en dinars algériens (DA).
-// Prix en dinars algériens (DA).
 
 export const photo = (id, w = 900, h) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=78`;
@@ -7,7 +6,7 @@ export const photo = (id, w = 900, h) =>
 export const srcSet = (id, ratio = 1.25) =>
   [400, 700, 1000, 1400].map((w) => `${photo(id, w, Math.round(w * ratio))} ${w}w`).join(', ');
 
-export const categories = [
+export const categories = [ // catégories par défaut, remplacées par celles de l'admin
   {
     slug: 'vestes',
     name: 'Vestes',
@@ -45,32 +44,22 @@ export const categories = [
   },
 ];
 
-const C = {
-  noir: { name: 'Noir', hex: '#121212' },
-  blanc: { name: 'Blanc', hex: '#f5f4f0' },
-  ecru: { name: 'Écru', hex: '#e9e2d3' },
-  gris: { name: 'Gris', hex: '#8d8f93' },
-  anthracite: { name: 'Anthracite', hex: '#3a3b3e' },
-  marine: { name: 'Bleu nuit', hex: '#1d2433' },
-  indigo: { name: 'Indigo', hex: '#2c3a55' },
-  sable: { name: 'Sable', hex: '#c8b594' },
-  cognac: { name: 'Cognac', hex: '#9a5a32' },
-  glacier: { name: 'Glacier', hex: '#a9c3d3' },
-  azur: { name: 'Azur délavé', hex: '#7f9bb8' },
-};
 
-const TOPS = ['S', 'M', 'L', 'XL', 'XXL'];
-const PANTS = ['38', '40', '42', '44', '46', '48'];
-const SHOES = ['40', '41', '42', '43', '44', '45'];
-const CAPS = ['Unique'];
-
-// Catalogue vide : ajoutez ici vos produits (voir README pour le format).
+// Catalogue vivant : rempli depuis Firebase (collections products et categories, voir lib/catalog.js).
+// Les tableaux sont mis à jour sur place, les pages se redessinent via useCatalog().
 export const products = [];
+export const DEFAULT_CATEGORIES = categories.map((c) => ({ ...c }));
 
 export const bySlug = (slug) => products.find((p) => p.slug === slug);
 export const byId = (id) => products.find((p) => p.id === id);
 export const categoryBySlug = (slug) => categories.find((c) => c.slug === slug);
 export const inCategory = (slug) => products.filter((p) => p.category === slug);
+
+// Stock : stock[taille] = quantité. Sans suivi de stock (champ absent), la pièce reste disponible.
+export const hasStockTracking = (p) => p.stock && typeof p.stock === 'object' && Object.keys(p.stock).length > 0;
+export const stockOf = (p, size) => (hasStockTracking(p) ? Math.max(0, Number(p.stock[size]) || 0) : Infinity);
+export const totalStock = (p) => (hasStockTracking(p) ? p.sizes.reduce((s, z) => s + stockOf(p, z), 0) : Infinity);
+export const isSoldOut = (p) => totalStock(p) === 0;
 
 export const EDITORIAL = {
   hero: '1515909750950-4725e9ca05f9',

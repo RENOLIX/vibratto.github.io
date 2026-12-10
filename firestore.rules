@@ -1,0 +1,69 @@
+rules_version = '2';
+
+// VIBRATTO : règles de sécurité Firestore.
+// Le site (public) lit le catalogue et passe des commandes ; seule l'équipe connectée modifie.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function staffPath() { return /databases/$(database)/documents/staff/$(request.auth.uid); }
+    function isStaff() { return signedIn() && exists(staffPath()); }
+    function isAdmin() { return isStaff() && get(staffPath()).data.role == 'admin'; }
+
+    // Catalogue : lecture publique, modification par l'équipe
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+    }
+    match /media/{id} {
+      allow read: if true;
+      allow create, update: if isStaff() && request.resource.data.data is string && request.resource.data.data.size() < 1000000;
+      allow delete: if isStaff();
+    }
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Commandes : le client crée (formulaire validé), l'équipe lit et traite, l'admin supprime
+    match /orders/{id} {
+      allow create: if validOrder(id, request.resource.data);
+      allow read, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+    function validOrder(id, d) {
+      return d.keys().hasOnly(['number', 'status', 'payment', 'stockApplied', 'customer', 'shipping', 'items', 'subtotal', 'total', 'note', 'history', 'createdAt'])
+        && d.number == id
+        && d.status == 'nouvelle'
+        && d.stockApplied == false
+        && d.createdAt == request.time
+        && d.items is list && d.items.size() > 0 && d.items.size() <= 50
+        && d.subtotal is number && d.total is number && d.total >= 0 && d.total < 100000000
+        && d.customer.fullName is string && d.customer.fullName.size() > 1 && d.customer.fullName.size() <= 120
+        && d.customer.phone is string && d.customer.phone.matches('^0[567][0-9]{8}$')
+        && d.shipping.wilayaCode is string && d.shipping.commune is string
+        && (d.note == null || (d.note is string && d.note.size() <= 1000));
+    }
+
+    // Équipe : premier admin créé une seule fois (avec meta/setup), puis géré par les admins
+    match /staff/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isAdmin() || (
+        signedIn() && request.auth.uid == uid
+        && request.resource.data.role == 'admin'
+        && !exists(/databases/$(database)/documents/meta/setup)
+        && existsAfter(/databases/$(database)/documents/meta/setup)
+      );
+      allow update, delete: if isAdmin();
+    }
+    match /meta/{id} {
+      allow read: if true;
+      allow create: if id == 'setup' && signedIn()
+        && request.resource.data.by == request.auth.uid
+        && getAfter(/databases/$(database)/documents/staff/$(request.auth.uid)).data.role == 'admin';
+    }
+  }
+}
