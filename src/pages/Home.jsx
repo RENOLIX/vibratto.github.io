@@ -125,8 +125,7 @@ export default function Home() {
             <img src={`${import.meta.env.BASE_URL}brands/gucci.svg`} alt="Gucci" width="195" height="200" />
           </h2>
           <p>
-            VIBRATTO s’est construit sur une idée simple : un homme bien habillé n’a pas besoin de logo géant ni de couleurs criardes.
-            Une base noir, blanc, gris argent, et quelques teintes naturelles. Des coupes nettes. Des matières qu’on a envie de toucher.
+            Chez VIBRATTO, nous sélectionnons des modèles iconiques des grandes maisons de luxe, avec une attention particulière portée à la qualité. Des pièces premier choix, aux finitions haut de gamme, aux détails soignés et aux matières premium. Le même style, la même allure, avec une exigence de qualité supérieure.
           </p>
           <p>
             Chaque pièce est choisie pour aller avec toutes les autres. Vous composez une tenue complète
