@@ -115,10 +115,15 @@ export default function Home() {
 
       <section className="maison" id="maison" aria-labelledby="maison-title">
         <div className="maison__img">
-          <Photo id={EDITORIAL.maison} alt="Pile de jeans noirs et gris" ratio={1.15} sizes="(min-width: 900px) 50vw, 100vw" />
+          <img src={`${import.meta.env.BASE_URL}photos/gucci-veste-1000.webp`}
+            srcSet={`${import.meta.env.BASE_URL}photos/gucci-veste-600.webp 600w, ${import.meta.env.BASE_URL}photos/gucci-veste-1000.webp 1000w`}
+            sizes="(min-width: 900px) 440px, 100vw" width="1000" height="1000" loading="lazy" decoding="async"
+            alt="Veste zippée Gucci noire en jacquard GG, col et étiquette Made in Italy" />
         </div>
         <div className="maison__text">
-          <h2 id="maison-title" className="section-title">Trois couleurs.<br />Aucune concession.</h2>
+          <h2 id="maison-title" className="maison__logo">
+            <img src={`${import.meta.env.BASE_URL}brands/gucci.svg`} alt="Gucci" width="195" height="200" />
+          </h2>
           <p>
             VIBRATTO s’est construit sur une idée simple : un homme bien habillé n’a pas besoin de logo géant ni de couleurs criardes.
             Une base noir, blanc, gris argent, et quelques teintes naturelles. Des coupes nettes. Des matières qu’on a envie de toucher.

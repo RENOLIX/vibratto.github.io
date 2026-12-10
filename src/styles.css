@@ -416,11 +416,21 @@ main { background: var(--chalk); display: block; min-height: 60vh; }
 .swatch:has(input:focus-visible) { outline: 2px solid var(--focus); outline-offset: 6px; }
 
 /* ============================ LA MAISON ============================ */
-.maison { display: grid; grid-template-columns: 1fr 1fr; background: var(--stone); }
-.maison__img img { width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
-.maison__text { padding: clamp(3rem, 7vw, 6.5rem) clamp(1.5rem, 6vw, 6rem); align-self: center; max-width: 680px; }
-.maison__text p { margin-top: 1.25rem; color: var(--ink-2); font-size: 17px; max-width: 54ch; }
-.maison__text .section-title { margin-bottom: .5rem; }
+/* Bloc Gucci : photo carrée de taille mesurée, logo Gucci en titre, texte façon site Gucci
+   (leur police est privée : sans-serif neutre type Helvetica, petit corps, capitales espacées) */
+.maison {
+  display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 460px); justify-content: center; align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem); padding: clamp(4rem, 8vw, 7rem) var(--gutter); background: #fff; color: #000;
+  --gucci-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+}
+.maison__img img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.maison__text { font-family: var(--gucci-sans); }
+.maison__logo { margin: 0 0 1.75rem; line-height: 0; }
+.maison__logo img { height: clamp(96px, 9vw, 128px); width: auto; }
+.maison__text p { margin-top: 1rem; color: #000; font-size: 14px; line-height: 1.7; letter-spacing: .01em; max-width: 46ch; }
+.maison .promise { font-family: var(--gucci-sans); }
+.maison .promise li { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #000; }
+.maison .promise b { font-weight: 700; }
 .promise { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.1rem; }
 .promise li { display: flex; align-items: center; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--line-strong); color: var(--ink-2); }
 .promise b { color: var(--ink); font-weight: 500; }
@@ -645,8 +655,12 @@ body.has-lg-tabbar { padding-bottom: 0; }
   .cat-rail { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42vw; overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 1rem; scrollbar-width: none; }
   .cat-rail::-webkit-scrollbar { display: none; }
   .cat-rail__item { scroll-snap-align: start; }
-  .maison { grid-template-columns: 1fr; }
-  .maison__img img { min-height: 0; aspect-ratio: 4 / 3.4; }
+  .maison { grid-template-columns: 1fr; gap: 2.25rem; padding-top: 2.5rem; }
+  .maison__img { margin-inline: calc(var(--gutter) * -1); }
+  .maison__text { text-align: center; }
+  .maison__logo img { margin-inline: auto; }
+  .maison__text p { margin-inline: auto; }
+  .maison .promise { justify-items: center; }
   .pdp { grid-template-columns: 1fr; padding-top: 1rem; }
   /* la photo reste en place, la fiche glisse par-dessus comme une feuille */
   .pdp { gap: 0; padding-top: 0; }
