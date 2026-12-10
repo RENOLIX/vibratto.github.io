@@ -70,6 +70,7 @@ function SectionHead({ title, to, children }) {
 
 function Shelf({ cat, dark = false }) {
   const list = inCategory(cat.slug);
+  if (!list.length) return null;
   return (
     <section className={`shelf${dark ? ' shelf--dark' : ''}`} aria-labelledby={`shelf-${cat.slug}`}>
       <div className="wrap">

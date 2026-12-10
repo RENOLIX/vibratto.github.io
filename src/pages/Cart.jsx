@@ -30,7 +30,7 @@ export default function Cart() {
                 <Link to={`/produit/${l.product.slug}`} className="cart-line__img"><Photo id={l.product.images[0]} alt={l.product.name} sizes="140px" /></Link>
                 <div className="cart-line__body">
                   <div className="cart-line__top">
-                    <Link to={`/produit/${l.product.slug}`} className="cart-line__name">{l.product.name}</Link>
+                    <Link to={`/produit/${l.product.slug}`} className="cart-line__name">{l.product.brand} {l.product.name}</Link>
                     <span className="price">{formatDA(l.lineTotal)}</span>
                   </div>
                   <span className="muted">{l.color} · {l.size === 'Unique' ? 'Taille unique' : `Taille ${l.size}`} · {formatDA(l.product.price)} l’unité</span>

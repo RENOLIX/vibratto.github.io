@@ -54,7 +54,7 @@ export default function Product() {
   const [size, setSize] = useState(p?.sizes.length === 1 ? p.sizes[0] : null);
   const [qty, setQty] = useState(1);
   const [err, setErr] = useState(false);
-  useTitle(p ? p.name : 'Introuvable');
+  useTitle(p ? `${p.brand} ${p.name}` : 'Introuvable');
 
   useEffect(() => {
     setColor(p?.colors[0].name);
@@ -88,6 +88,7 @@ export default function Product() {
         <Gallery p={p} />
 
         <section className="pdp__panel" aria-labelledby="pdp-title">
+          <p className="pdp__brand">{p.brand}</p>
           <h1 id="pdp-title" className="pdp__title">{p.name}</h1>
           <p className="pdp__price"><span className="price">{formatDA(p.price)}</span>{p.isNew && <span className="pdp__new">Nouveauté</span>}</p>
           <p className="pdp__desc">{p.description}</p>

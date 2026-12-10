@@ -57,7 +57,7 @@ export default function Checkout() {
     const order = saveOrder({
       customer: { fullName: f.fullName.trim(), phone: normalizePhone(f.phone), email: f.email.trim() || null },
       shipping: { wilayaCode: f.wilayaCode, wilaya: w.name, commune: f.commune.trim(), address: f.mode === 'domicile' ? f.address.trim() : null, mode: f.mode, fee },
-      items: items.map((l) => ({ productId: l.id, slug: l.product.slug, name: l.product.name, color: l.color, size: l.size, qty: l.qty, unitPrice: l.product.price, lineTotal: l.lineTotal })),
+      items: items.map((l) => ({ productId: l.id, slug: l.product.slug, brand: l.product.brand, name: `${l.product.brand} ${l.product.name}`, color: l.color, size: l.size, qty: l.qty, unitPrice: l.product.price, lineTotal: l.lineTotal })),
       subtotal, total, note: f.note.trim() || null,
     });
     clear();
@@ -135,7 +135,7 @@ export default function Checkout() {
             {items.map((l) => (
               <li key={l.key}>
                 <span className="sum-items__img"><Photo id={l.product.images[0]} alt="" sizes="64px" /><b>{l.qty}</b></span>
-                <span className="sum-items__name">{l.product.name}<small>{l.color} · {l.size === 'Unique' ? 'Taille unique' : l.size}</small></span>
+                <span className="sum-items__name">{l.product.brand} {l.product.name}<small>{l.color} · {l.size === 'Unique' ? 'Taille unique' : l.size}</small></span>
                 <span className="price">{formatDA(l.lineTotal)}</span>
               </li>
             ))}

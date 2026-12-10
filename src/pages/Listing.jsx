@@ -19,7 +19,7 @@ function useSorted(list, sort, q) {
     let out = [...list];
     if (q) {
       const n = norm(q);
-      out = out.filter((p) => norm(`${p.name} ${p.category} ${p.colors.map((c) => c.name).join(' ')}`).includes(n));
+      out = out.filter((p) => norm(`${p.brand} ${p.name} ${p.category} ${p.colors.map((c) => c.name).join(' ')}`).includes(n));
     }
     if (sort === 'nouveautes') out.sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
     if (sort === 'prix-asc') out.sort((a, b) => a.price - b.price);
@@ -82,7 +82,7 @@ export function Shop() {
       <header className="page-head wrap">
         <nav className="crumbs" aria-label="Fil d’Ariane"><Link to="/">Accueil</Link><Icon name="chevronRight" size={14} /><span aria-current="page">Boutique</span></nav>
         <h1 className="page-title">La boutique</h1>
-        <p className="page-lead">Toute la collection VIBRATTO : {products.length} pièces en noir, blanc et argent.</p>
+        <p className="page-lead">Toute la collection VIBRATTO : {products.length} pièces, toutes marques confondues.</p>
       </header>
       <div className="wrap">
         <CatTabs />
@@ -124,7 +124,15 @@ export function Category() {
       <div className="wrap">
         <CatTabs active={slug} />
         <Toolbar count={list.length} params={params} setParams={setParams} />
-        <div className="grid">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 4} />)}</div>
+        {list.length ? (
+          <div className="grid">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 4} />)}</div>
+        ) : (
+          <div className="empty empty--page">
+            <Icon name="bag" size={30} stroke={1.2} />
+            <p>Les nouvelles pièces arrivent bientôt dans cette catégorie.</p>
+            <Link to="/boutique" className="text-link">Voir toute la boutique <Icon name="arrowRight" size={16} /></Link>
+          </div>
+        )}
       </div>
     </div>
   );

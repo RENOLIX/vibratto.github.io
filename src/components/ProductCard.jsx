@@ -9,8 +9,8 @@ export default function ProductCard({ product: p, sizes = '(min-width: 1100px) 2
   return (
     <article className="pcard">
       <div className="pcard__media">
-        <Link to={`/produit/${p.slug}`} className="pcard__link" aria-label={`${p.name}, ${formatDA(p.price)}`}>
-          <Photo id={p.images[0]} alt={p.name} sizes={sizes} eager={eager} className="pcard__img" />
+        <Link to={`/produit/${p.slug}`} className="pcard__link" aria-label={`${p.brand} ${p.name}, ${formatDA(p.price)}`}>
+          <Photo id={p.images[0]} alt={`${p.brand} ${p.name}`} sizes={sizes} eager={eager} className="pcard__img" />
           {p.images[1] && <Photo id={p.images[1]} alt="" sizes={sizes} className="pcard__img pcard__img--alt" />}
         </Link>
         {p.isNew && <span className="tag">Nouveau</span>}
@@ -27,7 +27,10 @@ export default function ProductCard({ product: p, sizes = '(min-width: 1100px) 2
         </div>
       </div>
       <div className="pcard__info">
-        <h3 className="pcard__name"><Link to={`/produit/${p.slug}`}>{p.name}</Link></h3>
+        <div>
+          <p className="pcard__brand">{p.brand}</p>
+          <h3 className="pcard__name"><Link to={`/produit/${p.slug}`}>{p.name}</Link></h3>
+        </div>
         <span className="price">{formatDA(p.price)}</span>
       </div>
       {p.colors.length > 1 && (

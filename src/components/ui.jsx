@@ -82,6 +82,12 @@ export function Logo({ size = 'md', to = '/', light = false }) {
 
 /* ---------- Image produit Unsplash, responsive ---------- */
 export function Photo({ id, alt, ratio = 1.25, sizes = '(min-width: 900px) 25vw, 50vw', className = '', eager = false }) {
+  if (id.includes('.')) {
+    return (
+      <img className={className} src={`${import.meta.env.BASE_URL}${id}`} sizes={sizes} alt={alt}
+        loading={eager ? 'eager' : 'lazy'} decoding="async" width="1200" height={Math.round(1200 * ratio)} />
+    );
+  }
   return (
     <img className={className} src={photo(id, 900, Math.round(900 * ratio))} srcSet={srcSet(id, ratio)} sizes={sizes}
       alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" width="900" height={Math.round(900 * ratio)} />

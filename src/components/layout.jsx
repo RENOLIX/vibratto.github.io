@@ -177,7 +177,7 @@ export function CartDrawer() {
                     <Photo id={l.product.images[0]} alt={l.product.name} sizes="88px" />
                   </Link>
                   <div className="mini-line__body">
-                    <Link to={`/produit/${l.product.slug}`} onClick={closeDrawer} className="mini-line__name">{l.product.name}</Link>
+                    <Link to={`/produit/${l.product.slug}`} onClick={closeDrawer} className="mini-line__name">{l.product.brand} {l.product.name}</Link>
                     <span className="mini-line__meta">{l.color} · {l.size === 'Unique' ? 'Taille unique' : `Taille ${l.size}`}</span>
                     <div className="mini-line__row">
                       <QtyStepper value={l.qty} onChange={(q) => setQty(l.key, q)} />
