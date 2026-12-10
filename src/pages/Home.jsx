@@ -115,10 +115,10 @@ export default function Home() {
 
       <section className="maison" id="maison" aria-labelledby="maison-title">
         <div className="maison__img">
-          <img src={`${import.meta.env.BASE_URL}photos/gucci-veste-1000.webp`}
-            srcSet={`${import.meta.env.BASE_URL}photos/gucci-veste-600.webp 600w, ${import.meta.env.BASE_URL}photos/gucci-veste-1000.webp 1000w`}
+          <img src={`${import.meta.env.BASE_URL}photos/blouson-noir-1000.webp`}
+            srcSet={`${import.meta.env.BASE_URL}photos/blouson-noir-600.webp 600w, ${import.meta.env.BASE_URL}photos/blouson-noir-1000.webp 1000w`}
             sizes="(min-width: 900px) 440px, 100vw" width="1000" height="1000" loading="lazy" decoding="async"
-            alt="Veste zippée Gucci noire en jacquard GG, col et étiquette Made in Italy" />
+            alt="Blouson zippé noir en jacquard à motif ton sur ton, col montant et poches à rabat" />
         </div>
         <div className="maison__text">
           <h2 id="maison-title" className="maison__logo">
