@@ -8,16 +8,20 @@ import Product from './pages/Product.jsx';
 import Cart from './pages/Cart.jsx';
 import Checkout from './pages/Checkout.jsx';
 import { Contact, NotFoundPage, OrderConfirmed } from './pages/misc.jsx';
+import { initSmoothScroll, scrollToEl, scrollToTop, useReveal } from './lib/motion.js';
+
+initSmoothScroll();
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
-      if (el) { el.scrollIntoView({ block: 'start' }); return; }
+      if (el) { scrollToEl(el); return; }
     }
-    window.scrollTo(0, 0);
+    scrollToTop();
   }, [pathname, hash]);
+  useReveal(pathname);
   return null;
 }
 

@@ -112,7 +112,7 @@ function MobileDrawer({ open, onClose }) {
   return (
     <div className={`drawer-root${open ? ' is-open' : ''}`} aria-hidden={!open}>
       <div className="scrim" onClick={onClose} />
-      <aside id="drawer" className="drawer drawer--menu" role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
+      <aside id="drawer" data-lenis-prevent className="drawer drawer--menu" role="dialog" aria-modal="true" aria-label="Menu" inert={!open}>
         <div className="drawer__head">
           <Logo size="drawer" />
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Fermer le menu"><Icon name="x" size={22} /></button>
@@ -157,7 +157,7 @@ export function CartDrawer() {
   return (
     <div className={`drawer-root${drawerOpen ? ' is-open' : ''}`} aria-hidden={!drawerOpen}>
       <div className="scrim" onClick={closeDrawer} />
-      <aside className="drawer drawer--cart" role="dialog" aria-modal="true" aria-label="Panier" inert={!drawerOpen}>
+      <aside data-lenis-prevent className="drawer drawer--cart" role="dialog" aria-modal="true" aria-label="Panier" inert={!drawerOpen}>
         <div className="drawer__head">
           <h2 className="drawer__title">Votre panier</h2>
           <button type="button" className="icon-btn" onClick={closeDrawer} aria-label="Fermer le panier"><Icon name="x" size={22} /></button>

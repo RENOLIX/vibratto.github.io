@@ -5,6 +5,7 @@ import { BrowserRouter } from 'react-router-dom';
 import './vendor/glass-surface.js';
 import './vendor/liquid-tabbar.js';
 import './vendor/liquid-tabbar.css';
+import 'lenis/dist/lenis.css';
 import './styles.css';
 import App from './App.jsx';
 

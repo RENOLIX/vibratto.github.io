@@ -4,6 +4,7 @@ import { categories, EDITORIAL, inCategory, products } from '../data/products.js
 import { GlassButton, Icon, Photo } from '../components/ui.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import ScrollExpand from '../components/ScrollExpand.jsx';
+import BrandMarquee from '../components/BrandMarquee.jsx';
 import { useTitle } from '../lib/title.js';
 
 // Hero : la photo de la boutique part d'une petite fenêtre et s'ouvre en plein cadre au défilement.
@@ -97,6 +98,7 @@ export default function Home() {
     <>
       <div className="showroom">
         <Hero />
+        <BrandMarquee />
         <CategoryRail />
       </div>
 
