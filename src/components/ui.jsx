@@ -72,7 +72,7 @@ export function GlassButton({ to, href, tone = 'smoke', size = 'md', block = fal
 
 /* ---------- Logo (fond retiré) ; variante claire pour les fonds sombres ---------- */
 export function Logo({ size = 'md', to = '/', light = false }) {
-  const src = `${import.meta.env.BASE_URL}brand/${light ? 'vibratto-logo-light.png' : 'vibratto-logo.png'}`;
+  const src = `${import.meta.env.BASE_URL}brand/${light ? 'vibratto-logo-v2-light.png' : 'vibratto-logo-v2.png'}`;
   return (
     <Link to={to} className={`logo logo--${size}`} aria-label="VIBRATTO Clothing, accueil">
       <img src={src} alt="VIBRATTO Clothing" width="1235" height="300" />
