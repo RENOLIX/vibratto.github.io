@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 
 import './ScrollExpand.css';
 
@@ -99,7 +99,8 @@ const ScrollExpand = ({
     }
   }, []);
 
-  useEffect(() => {
+  // useLayoutEffect : la scène prend sa hauteur avant le premier affichage (pas de page « aplatie » au chargement)
+  useLayoutEffect(() => {
     const root = rootRef.current;
     const track = trackRef.current;
     const stage = stageRef.current;

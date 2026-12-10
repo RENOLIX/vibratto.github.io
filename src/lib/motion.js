@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import Lenis from 'lenis';
 
 // ---------- Défilement fluide (Lenis) ----------
@@ -40,8 +40,10 @@ const REVEAL = [
   '.pdp__panel > *', '.cart-layout > *', '.checkout > *', '.contact > *', '.faq > *',
 ].join(',');
 
+// useLayoutEffect : les blocs sont masqués AVANT le premier affichage (sinon la page apparaît
+// entière une fraction de seconde, puis disparaît pour se révéler).
 export function useReveal(key) {
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
