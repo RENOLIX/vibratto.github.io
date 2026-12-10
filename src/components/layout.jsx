@@ -48,6 +48,13 @@ export function Header() {
     <>
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
         <div className="site-header__inner">
+          <div className="header-left">
+            <button type="button" className="icon-btn burger" onClick={() => setMenu(true)} aria-label="Ouvrir le menu"
+              aria-expanded={menu} aria-controls="drawer">
+              <Icon name="menu" size={22} />
+            </button>
+          </div>
+
           <Logo size="header" />
 
           <nav className="main-nav" aria-label="Navigation principale">
@@ -70,10 +77,6 @@ export function Header() {
             <button type="button" className="icon-btn cart-btn" onClick={openDrawer} aria-label={`Panier, ${count} article${count > 1 ? 's' : ''}`}>
               <Icon name="bag" size={20} />
               {count > 0 && <span className="cart-btn__count">{count}</span>}
-            </button>
-            <button type="button" className="icon-btn burger" onClick={() => setMenu(true)} aria-label="Ouvrir le menu"
-              aria-expanded={menu} aria-controls="drawer">
-              <Icon name="menu" size={22} />
             </button>
           </div>
         </div>
