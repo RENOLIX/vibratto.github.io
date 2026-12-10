@@ -657,6 +657,10 @@ body.has-lg-tabbar { padding-bottom: 0; }
   .cart-layout, .checkout { grid-template-columns: 1fr; }
   .summary--sticky { position: static; }
   .contact, .faq { grid-template-columns: 1fr; }
+  .contact > *, .faq > * { min-width: 0; } /* une colonne ne s'élargit plus au-delà de l'écran */
+  .size-table { font-size: 13.5px; }
+  .size-table th, .size-table td { padding: .7rem .55rem .7rem 0; }
+  .size-table thead th { font-size: 10.5px; letter-spacing: .08em; white-space: normal; }
 }
 @media (max-width: 899px) {
   /* photo verticale plein écran ; en bas, un fondu blanc (comme les bords du bandeau des marques) qui rejoint le bandeau */
