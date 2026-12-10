@@ -21,7 +21,7 @@ function Gallery({ p }) {
       <div className="gallery__track" ref={track} onScroll={onScroll}>
         {p.images.map((id, i) => (
           <figure key={id} className="gallery__slide">
-            <Photo id={id} alt={i === 0 ? p.name : `${p.name}, vue ${i + 1}`} ratio={1.25} sizes="(min-width: 900px) 55vw, 100vw" eager={i === 0} />
+            <Photo id={id} alt={i === 0 ? p.name : `${p.name}, vue ${i + 1}`} ratio={1.25} sizes="(min-width: 900px) 500px, 100vw" eager={i === 0} />
           </figure>
         ))}
       </div>

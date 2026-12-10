@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom';
-import { categories, EDITORIAL, inCategory, photo, products } from '../data/products.js';
+import { categories, EDITORIAL, inCategory, products } from '../data/products.js';
 import { GlassButton, Icon, Photo } from '../components/ui.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { useTitle } from '../lib/title.js';
 
-// Hero : une seule photo plein cadre (pas de texte), qui mène à la boutique.
+// Hero : la photo de la boutique, plein cadre (pas de texte), qui mène à la collection.
 function Hero() {
-  const id = EDITORIAL.hero;
+  const base = import.meta.env.BASE_URL;
   return (
     <section className="hero" aria-label="VIBRATTO, collection homme">
       <h1 className="sr-only">VIBRATTO Clothing, prêt-à-porter homme</h1>
       <Link to="/boutique" className="hero__photo" aria-label="Découvrir la collection">
         <picture>
-          <source media="(min-width: 900px)" srcSet={`${photo(id, 1600, 900)} 1600w, ${photo(id, 2400, 1350)} 2400w`} sizes="100vw" />
-          <img src={photo(id, 900, 1200)} srcSet={`${photo(id, 700, 933)} 700w, ${photo(id, 1100, 1466)} 1100w`} sizes="100vw"
-            alt="Homme en tenue noire et baskets blanches, photo en noir et blanc" width="900" height="1200" fetchPriority="high" />
+          <source type="image/webp" srcSet={`${base}photos/boutique-800.webp 800w, ${base}photos/boutique-1364.webp 1364w`} sizes="100vw" />
+          <img src={`${base}photos/boutique-1364.jpg`} alt="La boutique VIBRATTO : enseigne noire, vitrine éclairée et mannequins habillés devant l’entrée"
+            width="1364" height="1153" fetchPriority="high" />
         </picture>
       </Link>
     </section>
