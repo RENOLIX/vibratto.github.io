@@ -82,7 +82,7 @@ export function Shop() {
       <header className="page-head wrap">
         <nav className="crumbs" aria-label="Fil d’Ariane"><Link to="/">Accueil</Link><Icon name="chevronRight" size={14} /><span aria-current="page">Boutique</span></nav>
         <h1 className="page-title">La boutique</h1>
-        <p className="page-lead">Toute la collection VIBRATTO : {products.length} pièces, toutes marques confondues.</p>
+        <p className="page-lead">{products.length ? `Toute la collection VIBRATTO : ${products.length} pièce${products.length > 1 ? 's' : ''}.` : 'La nouvelle collection VIBRATTO arrive bientôt.'}</p>
       </header>
       <div className="wrap">
         <CatTabs />
@@ -91,9 +91,19 @@ export function Shop() {
           <div className="grid">{list.map((p, i) => <ProductCard key={p.id} product={p} eager={i < 4} />)}</div>
         ) : (
           <div className="empty empty--page">
-            <Icon name="search" size={30} stroke={1.2} />
-            <p>Aucune pièce ne correspond à « {params.get('q')} ».</p>
-            <button type="button" className="text-link" onClick={() => setParams({}, { replace: true })}>Effacer la recherche</button>
+            {params.get('q') ? (
+              <>
+                <Icon name="search" size={30} stroke={1.2} />
+                <p>Aucune pièce ne correspond à « {params.get('q')} ».</p>
+                <button type="button" className="text-link" onClick={() => setParams({}, { replace: true })}>Effacer la recherche</button>
+              </>
+            ) : (
+              <>
+                <Icon name="bag" size={30} stroke={1.2} />
+                <p>Revenez très vite, ou écrivez-nous pour savoir ce qui arrive en boutique.</p>
+                <Link to="/contact" className="text-link">Nous contacter <Icon name="arrowRight" size={16} /></Link>
+              </>
+            )}
           </div>
         )}
       </div>

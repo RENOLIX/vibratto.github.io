@@ -49,7 +49,7 @@ function CategoryRail() {
         <Link key={c.slug} to={`/categorie/${c.slug}`} className="cat-rail__item">
           <Photo id={c.image} alt="" ratio={1.3} sizes="(min-width: 900px) 20vw, 42vw" className="cat-rail__img" />
           <span className="cat-rail__name">{c.name}</span>
-          <span className="cat-rail__count">{inCategory(c.slug).length} pièces</span>
+          <span className="cat-rail__count">{(() => { const n = inCategory(c.slug).length; return n ? `${n} pièce${n > 1 ? 's' : ''}` : 'Bientôt'; })()}</span>
         </Link>
       ))}
     </nav>
@@ -103,14 +103,16 @@ export default function Home() {
         <CategoryRail />
       </div>
 
-      <section className="section wrap" aria-labelledby="new-title">
-        <SectionHead title={<span id="new-title">Nouvelle saison</span>} to="/boutique?tri=nouveautes">
-          Les dernières pièces de la collection.
-        </SectionHead>
-        <div className="grid">
-          {fresh.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
-      </section>
+      {fresh.length > 0 && (
+        <section className="section wrap" aria-labelledby="new-title">
+          <SectionHead title={<span id="new-title">Nouvelle saison</span>} to="/boutique?tri=nouveautes">
+            Les dernières pièces de la collection.
+          </SectionHead>
+          <div className="grid">
+            {fresh.map((p) => <ProductCard key={p.id} product={p} />)}
+          </div>
+        </section>
+      )}
 
       <Shelf cat={vestes} />
 

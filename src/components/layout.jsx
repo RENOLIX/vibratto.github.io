@@ -87,7 +87,7 @@ export function Header() {
                   <Link to={`/categorie/${c.slug}`} className="mega__cat">
                     <Photo id={c.image} alt="" ratio={1.25} sizes="180px" className="mega__img" />
                     <span className="mega__name">{c.name}</span>
-                    <span className="mega__count">{inCategory(c.slug).length} pièces</span>
+                    <span className="mega__count">{inCategory(c.slug).length ? `${inCategory(c.slug).length} pièce${inCategory(c.slug).length > 1 ? 's' : ''}` : 'Bientôt'}</span>
                   </Link>
                 </li>
               ))}
@@ -128,7 +128,7 @@ function MobileDrawer({ open, onClose }) {
                 <Link key={c.slug} to={`/categorie/${c.slug}`} className="drawer-sub__link">
                   <Photo id={c.image} alt="" ratio={1} sizes="56px" className="drawer-sub__img" />
                   <span>{c.name}</span>
-                  <small>{inCategory(c.slug).length}</small>
+                  <small>{inCategory(c.slug).length || 'Bientôt'}</small>
                 </Link>
               ))}
               <Link to="/boutique" className="drawer-sub__link drawer-sub__all">Toute la boutique <Icon name="arrowRight" size={16} /></Link>

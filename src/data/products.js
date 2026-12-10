@@ -1,4 +1,4 @@
-// Catalogue VIBRATTO : un produit par marque, photos libres de droits (Unsplash) en attendant vos photos.
+// Catalogue VIBRATTO. Prix en dinars algériens (DA).
 // Prix en dinars algériens (DA).
 
 export const photo = (id, w = 900, h) =>
@@ -64,61 +64,8 @@ const PANTS = ['38', '40', '42', '44', '46', '48'];
 const SHOES = ['40', '41', '42', '43', '44', '45'];
 const CAPS = ['Unique'];
 
-// Un produit par marque. Photos libres de droits (Unsplash), détourées sur fond blanc quand c'était possible.
-// PRIX PROVISOIRES : à remplacer par vos prix réels.
-const img = (file) => `produits/${file}.webp`;
-const shared = (brand) => [`Marque : ${brand}`, 'Photo indicative : demandez-nous les coloris et tailles en stock', 'Paiement à la livraison, 58 wilayas'];
-
-export const products = [
-  {
-    id: 'nk01', slug: 'nike-basket-basse-blanche', brand: 'Nike', category: 'baskets', name: 'Basket basse blanche', price: 16900,
-    images: [img('nike-basket-blanche')], colors: [C.blanc], sizes: SHOES, isNew: true,
-    description: 'Basket basse en blanc avec la virgule Nike noire sur le côté. Une base facile, avec un jean comme avec un jogging.',
-    details: shared('Nike'),
-  },
-  {
-    id: 'nb01', slug: 'new-balance-basket-running-rose', brand: 'New Balance', category: 'baskets', name: 'Basket running rose et gris', price: 19900,
-    images: [img('new-balance-basket-rose')], colors: [{ name: 'Rose et gris', hex: '#e7a7b4' }], sizes: SHOES, isNew: true,
-    description: 'Silhouette running New Balance en rose poudré et gris, semelle blanche épaisse et logo N sur le côté.',
-    details: shared('New Balance'),
-  },
-  {
-    id: 'lc01', slug: 'lacoste-basket-daim-vert', brand: 'Lacoste', category: 'baskets', name: 'Basket en daim vert', price: 22900,
-    images: [img('lacoste-basket-daim-vert')], colors: [{ name: 'Vert', hex: '#1f5a46' }], sizes: SHOES, isNew: true,
-    description: 'Basket Lacoste en daim vert bouteille, semelle blanche et crocodile brodé. Le style tennis, version ville.',
-    details: shared('Lacoste'),
-  },
-  {
-    id: 'bl01', slug: 'balenciaga-basket-chaussette', brand: 'Balenciaga', category: 'baskets', name: 'Basket chaussette grise', price: 89000,
-    images: [img('balenciaga-basket-chaussette')], colors: [C.gris], sizes: SHOES,
-    description: 'Basket Balenciaga à tige chaussette en maille grise et semelle sculptée. Elle se porte avec un pantalon court ou retroussé.',
-    details: shared('Balenciaga'),
-  },
-  {
-    id: 'tn01', slug: 'the-north-face-veste-sherpa', brand: 'The North Face', category: 'vestes', name: 'Veste polaire sherpa écrue', price: 34900,
-    images: [img('the-north-face-veste-sherpa')], colors: [C.ecru], sizes: TOPS, isNew: true,
-    description: 'Veste The North Face en polaire sherpa écrue, zip complet, empiècements lisses aux épaules. Chaude sans être lourde.',
-    details: shared('The North Face'),
-  },
-  {
-    id: 'si01', slug: 'stone-island-surchemise-jaune', brand: 'Stone Island', category: 'vestes', name: 'Surchemise jaune à badge', price: 48900,
-    images: [img('stone-island-surchemise-jaune')], colors: [{ name: 'Jaune', hex: '#e8c547' }], sizes: TOPS,
-    description: 'Surchemise Stone Island jaune avec le badge boussole amovible sur la manche. La pièce qui réveille une tenue noire.',
-    details: shared('Stone Island'),
-  },
-  {
-    id: 'mc01', slug: 'moncler-t-shirt-noir', brand: 'Moncler', category: 't-shirts', name: 'T-shirt noir à écusson', price: 39900,
-    images: [img('moncler-t-shirt-noir')], colors: [C.noir], sizes: TOPS, isNew: true,
-    description: 'T-shirt Moncler noir, col rond, petit écusson sur la poitrine. Sobre, et reconnaissable de près.',
-    details: shared('Moncler'),
-  },
-  {
-    id: 'rl01', slug: 'ralph-lauren-casquette-blanche', brand: 'Ralph Lauren', category: 'casquettes', name: 'Casquette blanche Polo', price: 9900,
-    images: [img('ralph-lauren-casquette-blanche')], colors: [C.blanc], sizes: CAPS,
-    description: 'Casquette Polo Ralph Lauren blanche, cavalier brodé en bleu marine sur le devant, réglable à l’arrière.',
-    details: shared('Ralph Lauren'),
-  },
-];
+// Catalogue vide : ajoutez ici vos produits (voir README pour le format).
+export const products = [];
 
 export const bySlug = (slug) => products.find((p) => p.slug === slug);
 export const byId = (id) => products.find((p) => p.id === id);
