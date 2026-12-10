@@ -761,3 +761,7 @@ body.has-lg-tabbar { padding-bottom: 0; }
 .shelf--dark .pcard__brand { color: var(--on-wall); }
 .pdp__brand { font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; margin-bottom: .6rem; }
 .pcard__media, .gallery__slide { background: #fff; }
+
+/* Crédit du créateur du site, bas du pied de page */
+.site-footer__credit { color: inherit; font-weight: 600; letter-spacing: .08em; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .25s; }
+.site-footer__credit:hover, .site-footer__credit:focus-visible { text-decoration-color: currentColor; }

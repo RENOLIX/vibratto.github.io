@@ -256,7 +256,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__sign">
         <Logo size="footer" light />
-        <p className="site-footer__line">Prêt-à-porter homme. Noir, blanc, argent.</p>
+        <p className="site-footer__line">La boutique de référence du vêtement de luxe pour homme.</p>
       </div>
       <div className="site-footer__cols">
         <nav aria-label="Collection">
@@ -285,7 +285,7 @@ export function Footer() {
       </div>
       <div className="site-footer__base">
         <span>© {new Date().getFullYear()} VIBRATTO Clothing</span>
-        <span>Livraison 58 wilayas · Paiement à la livraison</span>
+        <span>Developed by <a href="https://sitemagique.com" target="_blank" rel="noopener" className="site-footer__credit">SITEMAGIQUE</a></span>
       </div>
     </footer>
   );
