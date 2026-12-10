@@ -6,8 +6,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
-    "logo": "node scripts/cut-logo.mjs",
-    "postbuild": "node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\""
+    "logo": "node scripts/cut-logo.mjs"
   },
   "type": "module",
   "devDependencies": {
