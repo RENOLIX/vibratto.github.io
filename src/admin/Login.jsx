@@ -66,7 +66,7 @@ export default function Login({ unconfigured }) {
         ) : noAccess && s.staffError ? (
           <div className="alogin__card">
             <h1 className="alogin__title">Vérification impossible</h1>
-            <p className="alogin__lead">Connecté en tant que <b>{s.user.email}</b>, mais la base n’a pas répondu (réseau lent ?). Vos droits ne sont pas en cause.</p>
+            <p className="alogin__lead">Connecté en tant que <b>{s.user.email}</b>, mais la base n’a pas répondu. Vérifiez la connexion puis réessayez.<small className="alogin__code"> Code : {s.staffError}</small></p>
             <Btn icon="check" onClick={s.retry}>Réessayer</Btn>
             <Btn variant="line" icon="logout" onClick={s.logout}>Se déconnecter</Btn>
           </div>

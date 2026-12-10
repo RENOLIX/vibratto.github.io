@@ -1,17 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { deleteApp, initializeApp } from 'firebase/app';
 import {
-  browserLocalPersistence, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail,
-  setPersistence, signInWithEmailAndPassword, signOut, updateProfile,
+  createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail,
+  signInWithEmailAndPassword, signOut, updateProfile,
 } from 'firebase/auth';
 import { deleteDoc, doc, onSnapshot, serverTimestamp, setDoc, updateDoc, writeBatch } from 'firebase/firestore';
-import { app, db } from '../lib/firebase.js';
+import { adminApp as app, adminAuth as auth, adminDb as db } from './fb.js';
 import { firebaseConfig } from '../firebase-config.js';
 import { DEFAULT_CATEGORIES } from '../data/products.js';
 import { defaultRate, WILAYAS } from '../lib/shop.js';
-
-const auth = app ? getAuth(app) : null;
-if (auth) { auth.languageCode = 'fr'; setPersistence(auth, browserLocalPersistence).catch(() => {}); }
 
 const Ctx = createContext(null);
 export const useSession = () => useContext(Ctx);

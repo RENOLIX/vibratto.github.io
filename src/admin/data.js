@@ -3,7 +3,7 @@ import {
   addDoc, arrayUnion, collection, deleteDoc, doc, FieldPath, onSnapshot, runTransaction,
   serverTimestamp, setDoc, updateDoc, writeBatch,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase.js';
+import { adminDb as db } from './fb.js';
 import { primeMedia } from '../lib/media.js';
 import { compressImage } from './image.js';
 
