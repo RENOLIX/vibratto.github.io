@@ -114,10 +114,23 @@ const ScrollExpand = ({
     let offset = 0; // hauteur du header sticky au-dessus de la scène
     let running = false;
 
+    // Hauteur d'écran stable : sur téléphone, la barre d'adresse qui se cache ou réapparaît
+    // change innerHeight pendant le défilement ; on prend la grande hauteur (100lvh) pour que
+    // la page ne change pas de longueur et ne « saute » pas.
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(probe);
+    const viewportH = () => probe.offsetHeight || window.innerHeight;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    let lastW = 0;
+    let lastH = 0;
+
     const measure = () => {
       const c = propsRef.current;
       offset = c.useWindowScroll ? parseFloat(getComputedStyle(stage).top) || 0 : 0;
-      stageH = c.useWindowScroll ? window.innerHeight - offset : root.clientHeight;
+      lastW = window.innerWidth;
+      lastH = viewportH();
+      stageH = c.useWindowScroll ? lastH - offset : root.clientHeight;
       if (stageH <= 0) return;
       stage.style.height = `${stageH}px`;
       track.style.height = `${stageH * (1 + Math.max(0, c.scrollDistance) + Math.max(0, c.holdDistance))}px`;
@@ -166,6 +179,8 @@ const ScrollExpand = ({
     };
 
     const onResize = () => {
+      // seule la barre d'adresse a bougé (même largeur, petit écart de hauteur) : on ne recalcule rien
+      if (touch && window.innerWidth === lastW && Math.abs(viewportH() - lastH) < 160) return;
       measure();
       target = readProgress();
       current = target;
@@ -180,7 +195,7 @@ const ScrollExpand = ({
     const scroller = useWindowScroll ? window : root;
     scroller.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
-    const ro = new ResizeObserver(onResize);
+    const ro = new ResizeObserver(() => { if (!touch || window.innerWidth !== lastW) onResize(); });
     ro.observe(root);
 
     return () => {
@@ -188,6 +203,7 @@ const ScrollExpand = ({
       scroller.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
       ro.disconnect();
+      probe.remove();
     };
   }, [applyProgress, useWindowScroll]);
 

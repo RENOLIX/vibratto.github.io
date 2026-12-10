@@ -45,6 +45,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: #8e9093 transparent; scrollbar-width: thin; }
+html { scrollbar-gutter: stable; } /* la barre de défilement garde sa place : la page ne se décale pas quand un tiroir s'ouvre */
 html.is-locked { overflow: hidden; }
 body {
   margin: 0;
