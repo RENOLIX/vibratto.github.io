@@ -37,7 +37,7 @@ export function scrollToEl(el) {
 const REVEAL = [
   '.section-head', '.grid > *', '.shelf__track > *', '.cat-rail__item', '.maison__img', '.maison__text',
   '.closing__inner', '.site-footer__sign', '.site-footer__cols > *', '.page-head', '.cat-hero__copy',
-  '.pdp__panel > *', '.cart-layout > *', '.checkout > *', '.contact > *', '.faq > *', '.brands',
+  '.pdp__panel > *', '.cart-layout > *', '.checkout > *', '.contact > *', '.faq > *',
 ].join(',');
 
 export function useReveal(key) {

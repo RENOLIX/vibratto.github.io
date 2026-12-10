@@ -115,9 +115,9 @@ main { background: var(--chalk); display: block; min-height: 60vh; }
 /* ============================ LOGO ============================ */
 .logo { position: relative; display: inline-flex; flex: none; }
 .logo img { height: var(--logo-h, 64px); width: auto; }
-.logo--header { --logo-h: 74px; }
-.logo--drawer { --logo-h: 54px; }
-.logo--footer { --logo-h: 124px; }
+.logo--header { --logo-h: 40px; }
+.logo--drawer { --logo-h: 30px; }
+.logo--footer { --logo-h: 58px; }
 /* ============================ BOUTONS EN VERRE ============================
    GlassSurface de NStore : réfraction SVG sur Chrome, verre dépoli sur Safari / Firefox.
    « smoke » = verre fumé noir pour les fonds clairs ; « clear » = verre clair sur le mur sombre / les photos. */
@@ -238,7 +238,7 @@ main { background: var(--chalk); display: block; min-height: 60vh; }
 @media (min-width: 1081px) {
   :root { --header-h: 128px; }
   .site-header__inner { grid-template-rows: 78px 46px; align-content: start; padding-top: 4px; }
-  .logo--header { --logo-h: 66px; }
+  .logo--header { --logo-h: 46px; }
 }
 @media (max-width: 1080px) {
   .main-nav { display: none; }
@@ -247,7 +247,7 @@ main { background: var(--chalk); display: block; min-height: 60vh; }
 }
 @media (max-width: 640px) {
   :root { --header-h: 70px; }
-  .logo--header { --logo-h: 52px; }
+  .logo--header { --logo-h: 31px; }
   .site-header__inner { gap: .5rem; }
 }
 
@@ -698,7 +698,7 @@ body.has-lg-tabbar { padding-bottom: 0; }
   .cart-line__name { font-size: 1.15rem; }
   .toolbar__count { margin-left: 0; }
   .toolbar .select { margin-left: auto; }
-  .logo--footer { --logo-h: 104px; }
+  .logo--footer { --logo-h: 46px; }
   .closing__actions { flex-direction: column; }
 }
 
