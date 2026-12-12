@@ -27,6 +27,12 @@ function ScrollManager() {
     }
     scrollToTop();
   }, [pathname, hash]);
+  // Adresse officielle de chaque page sur vibratto.store (référencement Google, partages)
+  useEffect(() => {
+    const url = `https://vibratto.store${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+  }, [pathname]);
   useReveal(pathname);
   return null;
 }

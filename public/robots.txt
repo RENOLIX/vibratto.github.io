@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /panier
+Disallow: /commande/
+
+Sitemap: https://vibratto.store/sitemap.xml

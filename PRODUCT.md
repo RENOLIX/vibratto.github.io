@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-React + Vite, react-router (pages réelles avec URL propre), déployé sur GitHub Pages (repo `vibratto.github.io`). Demandé explicitement par le client.
+React + Vite, react-router (pages réelles avec URL propre), déployé sur GitHub Pages (repo `vibratto.github.io`, domaine https://vibratto.store). Demandé explicitement par le client.
 
 ## Users
 
