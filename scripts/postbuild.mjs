@@ -6,8 +6,9 @@ copyFileSync('dist/index.html', 'dist/404.html');
 writeFileSync('dist/.nojekyll', '');
 const pages = ['boutique', 'contact', 'panier', 'checkout', 'admin',
   'categorie/vestes', 'categorie/pantalons', 'categorie/t-shirts', 'categorie/baskets', 'categorie/casquettes'];
+// « boutique.html » : GitHub Pages sert /boutique sans ajouter de « / » à la fin.
 for (const p of pages) {
-  mkdirSync(`dist/${p}`, { recursive: true });
-  copyFileSync('dist/index.html', `dist/${p}/index.html`);
+  if (p.includes('/')) mkdirSync(`dist/${p.slice(0, p.lastIndexOf('/'))}`, { recursive: true });
+  copyFileSync('dist/index.html', `dist/${p}.html`);
 }
 console.log(`404.html, .nojekyll et ${pages.length} pages fixes prêts`);
