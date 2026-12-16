@@ -15,7 +15,6 @@ function validate(f) {
   if (!f.wilayaCode) e.wilayaCode = 'Choisissez votre wilaya.';
   if (!f.commune) e.commune = 'Choisissez votre commune.';
   if (f.wilayaCode && shippingFee(f.wilayaCode, f.mode) === null) e.mode = 'Ce mode de livraison n’est pas proposé dans cette wilaya.';
-  if (f.mode === 'domicile' && f.address.trim().length < 5) e.address = 'Indiquez une adresse pour la livraison à domicile.';
   return e;
 }
 
@@ -71,7 +70,7 @@ export default function Checkout() {
     try {
       const order = await saveOrder({
         customer: { fullName: f.fullName.trim(), phone: normalizePhone(f.phone), email: f.email.trim() || null },
-        shipping: { wilayaCode: f.wilayaCode, wilaya: wilaya.name, commune: f.commune, address: f.mode === 'domicile' ? f.address.trim() : null, mode: f.mode, fee },
+        shipping: { wilayaCode: f.wilayaCode, wilaya: wilaya.name, commune: f.commune, address: f.mode === 'domicile' ? f.address.trim() || null : null, mode: f.mode, fee },
         items: items.map((l) => ({ productId: l.id, slug: l.product.slug, brand: l.product.brand, name: `${l.product.brand} ${l.product.name}`.trim(), image: l.product.images[0] || null, color: l.color, size: l.size, qty: l.qty, unitPrice: l.product.price, lineTotal: l.lineTotal })),
         subtotal, total, note: f.note.trim() || null,
       });
@@ -144,7 +143,7 @@ export default function Checkout() {
               </Field>
             </div>
             {f.mode === 'domicile' && (
-              <Field id="address" label="Adresse" error={errors.address}>
+              <Field id="address" label="Adresse" optional error={errors.address}>
                 <input id="address" autoComplete="street-address" placeholder="Cité, rue, bâtiment, étage…" value={f.address} onChange={set('address')} {...aria('address')} />
               </Field>
             )}
