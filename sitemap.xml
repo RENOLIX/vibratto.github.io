@@ -1,11 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vibratto.store/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://vibratto.store/boutique</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://vibratto.store/categorie/vestes</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://vibratto.store/categorie/pantalons</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://vibratto.store/categorie/t-shirts</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://vibratto.store/categorie/baskets</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://vibratto.store/categorie/casquettes</loc><changefreq>weekly</changefreq></url>
-  <url><loc>https://vibratto.store/contact</loc><changefreq>monthly</changefreq></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vibratto.store/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/boutique</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/categorie/vestes</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/categorie/pantalons</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/categorie/t-shirts</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/categorie/baskets</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/categorie/casquettes</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/lacoste-casquette-lacoste</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/lacoste-casquette-lacoste-1.webp</image:loc><image:title>Casquette lacoste</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/loro-piana-bomber-la-bresse</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/loro-piana-bomber-la-bresse-1.webp</image:loc><image:title>Loro Piana Bomber La Bresse</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/gucci-veste-gucci</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/gucci-veste-gucci-1.webp</image:loc><image:title>Veste Gucci</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/amiri-m-tech</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/amiri-m-tech-1.webp</image:loc><image:title>Amiri M-tech</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/nike-nike-p-6000</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/nike-nike-p-6000-1.webp</image:loc><image:title>Nike P-6000</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/louis-vuitton-pantalon-workwear-monogram</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/louis-vuitton-pantalon-workwear-monogram-1.webp</image:loc><image:title>Louis Vuitton Pantalon workwear Monogram</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/ea7-sweat-shirt-logo-series-en-coton-a-logo-oversize</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/ea7-sweat-shirt-logo-series-en-coton-a-logo-oversize-1.webp</image:loc><image:title>EA7 Sweat-shirt Logo Series en coton à logo oversize</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/contact</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
