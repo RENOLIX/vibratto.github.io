@@ -21,6 +21,8 @@ export function normalizeProduct(id, d) {
     name: d.name || 'Sans nom',
     category: d.category || '',
     price: Number(d.price) || 0,
+    // Prix barré (ancien prix) : affiché seulement s'il est plus haut que le prix
+    compareAt: Number(d.compareAt) > Number(d.price) ? Number(d.compareAt) : 0,
     images: Array.isArray(d.images) ? d.images : [],
     colors: Array.isArray(d.colors) ? d.colors.filter((c) => c && c.name) : [],
     sizes,

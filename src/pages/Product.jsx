@@ -7,6 +7,7 @@ import { useCart } from '../cart.jsx';
 import { GlassButton, Icon, Photo, QtyStepper } from '../components/ui.jsx';
 import ProductCard from '../components/ProductCard.jsx';
 import { useTitle } from '../lib/title.js';
+import { scrollToEl } from '../lib/motion.js';
 import NotFound from './NotFound.jsx';
 
 function Gallery({ p }) {
@@ -47,6 +48,50 @@ function Accordion({ title, children, open = false }) {
   );
 }
 
+// Prix, avec l'ancien prix barré et la remise quand il y en a une
+function PriceTag({ p }) {
+  const off = p.compareAt > p.price ? Math.round((1 - p.price / p.compareAt) * 100) : 0;
+  return (
+    <span className="price-group">
+      <span className="price">{formatDA(p.price)}</span>
+      {off > 0 && <s className="price-was"><span className="sr-only">au lieu de </span>{formatDA(p.compareAt)}</s>}
+      {off > 0 && <span className="price-off">-{off} %</span>}
+    </span>
+  );
+}
+
+// Barre d'achat fixe, juste au-dessus de la barre de navigation : apparaît quand
+// les boutons d'achat de la fiche ne sont plus visibles à l'écran.
+function BuyBar({ p, buyRef, onBuy }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const el = buyRef.current;
+      setShow(Boolean(el) && el.getBoundingClientRect().bottom < 0);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [buyRef, p.id]);
+  return (
+    <div className={`buybar${show ? ' is-on' : ''}`} aria-hidden={!show} inert={!show}>
+      <div className="buybar__info">
+        <span className="buybar__name">{p.brand && !p.name.toLowerCase().includes(p.brand.toLowerCase()) ? `${p.brand} · ` : ''}{p.name}</span>
+        <PriceTag p={p} />
+      </div>
+      <button type="button" className="buybar__btn" onClick={onBuy}>Acheter maintenant</button>
+    </div>
+  );
+}
+
 export default function Product() {
   const { slug } = useParams();
   const ready = useCatalog();
@@ -59,6 +104,7 @@ export default function Product() {
   const [size, setSize] = useState(onlySize(p));
   const [qty, setQty] = useState(1);
   const [err, setErr] = useState(false);
+  const buyRef = useRef(null);
   useTitle(p ? `${p.brand} ${p.name}` : 'Introuvable');
 
   useEffect(() => {
@@ -78,7 +124,13 @@ export default function Product() {
 
   const submit = (buyNow) => {
     if (soldOut) return;
-    if (!size) { setErr(true); document.getElementById('size-group')?.focus(); return; }
+    if (!size) {
+      setErr(true);
+      const g = document.getElementById('size-group');
+      if (g) scrollToEl(g);
+      g?.focus({ preventScroll: true });
+      return;
+    }
     add(p.id, { size, color: color || 'Unique', qty: Math.min(qty, maxQty) }, { open: !buyNow });
     if (buyNow) navigate('/checkout');
   };
@@ -99,7 +151,7 @@ export default function Product() {
         <section className="pdp__panel" aria-labelledby="pdp-title">
           <p className="pdp__brand">{p.brand}</p>
           <h1 id="pdp-title" className="pdp__title">{p.name}</h1>
-          <p className="pdp__price"><span className="price">{formatDA(p.price)}</span>{soldOut ? <span className="pdp__new pdp__new--out">Rupture de stock</span> : p.isNew && <span className="pdp__new">Nouveauté</span>}</p>
+          <p className="pdp__price"><PriceTag p={p} />{soldOut ? <span className="pdp__new pdp__new--out">Rupture de stock</span> : p.isNew && <span className="pdp__new">Nouveauté</span>}</p>
           <p className="pdp__desc">{p.description}</p>
 
           {p.colors.length > 0 && (
@@ -137,7 +189,7 @@ export default function Product() {
             {err && <p className="field-error" role="alert">Choisissez votre taille pour continuer.</p>}
           </fieldset>
 
-          <div className="pdp__buy">
+          <div className="pdp__buy" ref={buyRef}>
             <QtyStepper value={qty} max={maxQty} onChange={(q) => setQty(Math.max(1, Math.min(maxQty, q)))} />
             <GlassButton block size="lg" onClick={() => submit(false)} disabled={soldOut}>
               <Icon name="bag" size={18} /> {soldOut ? 'Épuisé' : 'Ajouter au panier'}
@@ -176,6 +228,8 @@ export default function Product() {
         <div className="grid">{[...related, ...fill].map((x) => <ProductCard key={x.id} product={x} />)}</div>
       </section>
       )}
+
+      {!soldOut && <BuyBar p={p} buyRef={buyRef} onBuy={() => submit(true)} />}
     </div>
   );
 }

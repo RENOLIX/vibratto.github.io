@@ -13,7 +13,7 @@ export default function ProductCard({ product: p, sizes = '(min-width: 1100px) 2
   return (
     <article className="pcard">
       <div className="pcard__media">
-        <Link to={`/produit/${p.slug}`} className="pcard__link" aria-label={`${p.brand} ${p.name}, ${formatDA(p.price)}`}>
+        <Link to={`/produit/${p.slug}`} className="pcard__link" aria-label={`${p.brand} ${p.name}, ${formatDA(p.price)}${p.compareAt ? `, au lieu de ${formatDA(p.compareAt)}` : ''}`}>
           <Photo id={p.images[0]} alt={`${p.brand} ${p.name}`} sizes={sizes} eager={eager} className="pcard__img" />
           {p.images[1] && <Photo id={p.images[1]} alt="" sizes={sizes} className="pcard__img pcard__img--alt" />}
         </Link>
@@ -35,7 +35,10 @@ export default function ProductCard({ product: p, sizes = '(min-width: 1100px) 2
           <p className="pcard__brand">{p.brand}</p>
           <h3 className="pcard__name"><Link to={`/produit/${p.slug}`}>{p.name}</Link></h3>
         </div>
-        <span className="price">{formatDA(p.price)}</span>
+        <span className="price-group">
+          <span className="price">{formatDA(p.price)}</span>
+          {p.compareAt > 0 && <s className="price-was"><span className="sr-only">au lieu de </span>{formatDA(p.compareAt)}</s>}
+        </span>
       </div>
       {p.colors.length > 1 && (
         <ul className="swatches swatches--sm" aria-label="Couleurs disponibles">

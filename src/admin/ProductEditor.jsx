@@ -8,14 +8,14 @@ import { Icon } from './icons.jsx';
 import { useSession } from './session.jsx';
 
 const blank = (categories) => ({
-  name: '', brand: '', category: categories[0]?.id || '', price: '', description: '', details: '',
+  name: '', brand: '', category: categories[0]?.id || '', price: '', compareAt: '', description: '', details: '',
   sizeType: 'vetements', sizes: [], stock: {}, colors: [], images: [], isNew: true, active: true,
 });
 
 function fromProduct(p) {
   const raw = p.raw || {};
   return {
-    name: p.name, brand: p.brand, category: p.category, price: String(p.price || ''), description: p.description,
+    name: p.name, brand: p.brand, category: p.category, price: String(p.price || ''), compareAt: String(p.compareAt || raw.compareAt || ''), description: p.description,
     details: p.details.join('\n'), sizeType: raw.sizeType || guessType(p.sizes), sizes: p.sizes,
     stock: { ...(p.stock || {}) }, colors: p.colors.map((c) => ({ name: c.name, hex: c.hex || colorFromName(c.name) || '#999999' })),
     images: [...p.images], isNew: p.isNew, active: p.active,
@@ -125,6 +125,7 @@ function EditorForm({ product, products, categories, brands, onClose }) {
     const e = {};
     if (f.name.trim().length < 2) e.name = 'Donnez un nom au produit.';
     if (!(Number(f.price) > 0)) e.price = 'Indiquez un prix en DA.';
+    if (f.compareAt && Number(f.compareAt) <= Number(f.price)) e.compareAt = 'Le prix barré doit être plus élevé que le prix.';
     if (!f.category) e.category = 'Choisissez une catégorie.';
     if (f.sizes.length === 0) e.sizes = 'Cochez au moins une taille (ou « Taille unique »).';
     if (uploads.some((u) => u.state === 'busy')) e.images = 'Attendez la fin de l’envoi des photos.';
@@ -143,6 +144,7 @@ function EditorForm({ product, products, categories, brands, onClose }) {
     f.sizes.forEach((s) => { stock[s] = Math.max(0, Number(f.stock[s]) || 0); });
     const data = {
       name: f.name.trim(), brand: f.brand.trim(), category: f.category, price: Math.round(Number(f.price)),
+      compareAt: Number(f.compareAt) > Number(f.price) ? Math.round(Number(f.compareAt)) : null,
       description: f.description.trim(), details: f.details.split('\n').map((x) => x.trim()).filter(Boolean),
       sizeType: f.sizeType, sizes: f.sizes, stock, colors: f.colors, images: f.images,
       isNew: f.isNew, active: f.active, slug,
@@ -261,6 +263,18 @@ function EditorForm({ product, products, categories, brands, onClose }) {
                 <span className="ainput-unit">
                   <input id={id} className="ainput num" inputMode="numeric" value={f.price}
                     onChange={(e) => set({ price: e.target.value.replace(/[^\d]/g, '') })} placeholder="0" />
+                  <span>DA</span>
+                </span>
+              )}
+            </Field>
+            <Field label="Prix barré" optional error={errors.compareAt}
+              hint={Number(f.compareAt) > Number(f.price) && Number(f.price) > 0
+                ? `Affiché barré sur le site : -${Math.round((1 - Number(f.price) / Number(f.compareAt)) * 100)} %`
+                : 'Ancien prix, affiché barré à côté du prix (promotion).'}>
+              {(id) => (
+                <span className="ainput-unit">
+                  <input id={id} className="ainput num" inputMode="numeric" value={f.compareAt}
+                    onChange={(e) => set({ compareAt: e.target.value.replace(/[^\d]/g, '') })} placeholder="0" />
                   <span>DA</span>
                 </span>
               )}

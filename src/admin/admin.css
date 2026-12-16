@@ -278,6 +278,7 @@ a.arow:hover { background: #faf9f6; }
 .apiece__meta b { font-weight: 400; font-size: 15px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .apiece__line { display: flex; justify-content: space-between; gap: .5rem; margin-top: .25rem; font-size: 14px; }
 .apiece__stock { color: var(--a-ink-3); }
+.apiece__was { color: var(--a-ink-3); font-size: 12.5px; margin-left: .35rem; }
 .apiece:focus-visible { outline-offset: 4px; }
 .apiece--skel { gap: .6rem; }
 

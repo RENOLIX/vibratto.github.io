@@ -111,7 +111,7 @@ export default function Products() {
                     <small>{p.brand || 'Sans marque'} · {catName(p.category)}</small>
                     <b>{p.name}</b>
                     <span className="apiece__line">
-                      <span className="num">{formatDA(p.price)}</span>
+                      <span className="num">{formatDA(p.price)}{p.compareAt > 0 && <s className="apiece__was"> {formatDA(p.compareAt)}</s>}</span>
                       <span className="apiece__stock num">{p.stock ? `${totalStock(p)} en stock` : 'Stock libre'}</span>
                     </span>
                   </span>

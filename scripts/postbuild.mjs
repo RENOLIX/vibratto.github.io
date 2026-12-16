@@ -60,11 +60,18 @@ const val = (f) => {
   if (k === 'nullValue') return null;
   return x;
 };
+// Réessaie 3 fois (coupures réseau passagères)
+async function retry(fn, tries = 3) {
+  for (let i = 1; ; i += 1) {
+    try { const r = await fn(); if (r.ok || r.status < 500 || i >= tries) return r; } catch (e) { if (i >= tries) throw e; }
+    await new Promise((ok) => setTimeout(ok, 1500 * i));
+  }
+}
 async function list(name) {
   const out = [];
   let token = '';
   do {
-    const res = await fetch(`${FIRESTORE}/${name}?pageSize=300${token ? `&pageToken=${token}` : ''}`);
+    const res = await retry(() => fetch(`${FIRESTORE}/${name}?pageSize=300${token ? `&pageToken=${token}` : ''}`));
     if (!res.ok) throw new Error(`${name} : HTTP ${res.status}`);
     const json = await res.json();
     for (const d of json.documents || []) {
@@ -76,7 +83,7 @@ async function list(name) {
   return out;
 }
 async function media(id) {
-  const res = await fetch(`${FIRESTORE}/media/${id}`);
+  const res = await retry(() => fetch(`${FIRESTORE}/media/${id}`));
   if (!res.ok) return null;
   return val((await res.json()).fields?.data);
 }
@@ -149,7 +156,9 @@ try {
     .map((c) => ({ slug: c._id, name: c.name, title: c.title || c.name, line: c.line || '' }));
   if (cats.length) categories = cats;
 } catch (e) {
-  console.warn(`⚠ Catalogue Firestore illisible (${e.message}) : pages produits non générées.`);
+  // Sans catalogue, on ne publie pas : le site en ligne garde ses pages produits.
+  console.error(`✗ Catalogue Firestore illisible (${e.message}) : build arrêté pour ne pas retirer les pages produits.`);
+  process.exit(1);
 }
 const catBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));
 
