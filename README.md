@@ -48,3 +48,17 @@ il suffira de remplacer ces deux fonctions par un appel à l'API de l'admin.
 ## Effet glace
 
 `src/vendor/` contient le GlassSurface (NStore) et la barre de navigation en verre liquide, utilisés tels quels.
+
+## Référencement Google
+
+`npm run build` lit le catalogue Firestore et génère dans `dist/` :
+
+- une vraie page HTML (réponse 200) pour l'accueil, la boutique, le contact, chaque catégorie et **chaque produit**,
+  avec titre, description, mots-clés, adresse officielle (canonical), carte de partage (Open Graph) et
+  données structurées schema.org (`ClothingStore`, `Product` avec prix en DZD et stock, fil d'Ariane) ;
+- les photos produits en fichiers `/img/produit/<slug>-<n>.webp` (Google Images) ;
+- `sitemap.xml` (avec photos et dates) et `robots.txt`.
+
+Les textes et mots-clés des catégories sont dans `CATEGORY_SEO` de `scripts/postbuild.mjs`.
+L'action GitHub `.github/workflows/deploy.yml` reconstruit et publie le site à chaque push et chaque nuit,
+pour que les nouveaux produits soient ajoutés au sitemap sans rien faire.

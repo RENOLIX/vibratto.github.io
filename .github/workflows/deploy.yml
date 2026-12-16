@@ -1,0 +1,37 @@
+# Construit le site et le publie sur la branche gh-pages (vibratto.store).
+# Tourne à chaque modification du code ET chaque jour à 4 h (heure d'Alger) :
+# les produits ajoutés dans l'admin obtiennent leur page, leur photo et leur place dans sitemap.xml.
+name: Publier vibratto.store
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          cname: vibratto.store
+          commit_message: 'Publication automatique'
