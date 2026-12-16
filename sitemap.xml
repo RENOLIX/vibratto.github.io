@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vibratto.store/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://vibratto.store/boutique</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://vibratto.store/categorie/vestes</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://vibratto.store/categorie/t-shirts</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -55,6 +55,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <image:image><image:loc>https://vibratto.store/img/produit/loro-piana-bomber-la-bresse-1.webp</image:loc><image:title>Loro Piana Bomber La Bresse</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/louis-vuitton-tishrt-lv</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/louis-vuitton-tishrt-lv-1.webp</image:loc><image:title>Louis Vuitton Tishrt LV</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://vibratto.store/produit/prada-pull-prada</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://vibratto.store/img/produit/prada-pull-prada-1.webp</image:loc><image:title>Pull prada</image:title></image:image>
   </url>
   <url>
     <loc>https://vibratto.store/produit/gucci-veste-gucci</loc>
@@ -93,7 +107,7 @@
   </url>
   <url>
     <loc>https://vibratto.store/contact</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
